@@ -1,0 +1,8 @@
+/* Casos de éxito en columnas */
+section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.5rem;
+}
+section h2 { grid-column: 1 / -1; margin: 0; }
+article { border-top: 4px solid var(--azul_claro); padding-top: 1rem; }

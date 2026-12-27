@@ -1,0 +1,24 @@
+/* Lista de agentes en fila */
+main ul { display: flex; flex-wrap: wrap; gap: .75rem; list-style: none; }
+
+/* Botones de agentes y enlace de descarga */
+button, a[download] {
+  display: inline-block;
+  padding: .7rem 1.4rem;
+  font: 600 1rem "Open Sans", Arial, sans-serif;
+  color: var(--azul_oscuro);
+  text-decoration: none;
+  background: var(--azul_claro);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+button:hover, a[download]:hover { color: var(--blanco); background: var(--azul_oscuro); }
+
+/* Recuadro donde aparecerá el detalle del agente */
+#detalle_agente {
+  margin-top: 1.5rem;
+  padding: 2rem;
+  border: 2px dashed var(--azul_claro);
+  border-radius: 4px;
+}

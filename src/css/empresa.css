@@ -1,0 +1,8 @@
+/* Valores como etiquetas */
+main ul { display: flex; flex-wrap: wrap; gap: .75rem; list-style: none; }
+main li {
+  padding: .4rem 1rem;
+  font-weight: 400;
+  border: 2px solid var(--azul_claro);
+  border-radius: 4px;
+}

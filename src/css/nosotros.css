@@ -1,0 +1,10 @@
+/* Equipo directivo en columnas que se acomodan solas */
+section[aria-labelledby="equipo"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.5rem;
+}
+/* El título ocupa todo el ancho */
+section[aria-labelledby="equipo"] h2 { grid-column: 1 / -1; margin: 0; }
+/* Línea de marca sobre cada persona */
+article { border-top: 4px solid var(--azul_claro); padding-top: 1rem; }

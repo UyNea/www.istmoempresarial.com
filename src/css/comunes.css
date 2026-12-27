@@ -1,0 +1,92 @@
+/* Fuente web del manual de marca (debe ir en la primera regla) */
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap");
+
+/* Colores de marca */
+:root {
+  --azul_oscuro: #1d2940;  /* Pantone 289 C */
+  --azul_claro: #00b0df;   /* Pantone 306 C */
+  --negro: #000000;
+  --blanco: #ffffff;
+  --fondo_suave: #f3f6f8;
+  --margen_lateral: max(1.25rem, (100% - 68rem) / 2);
+}
+
+/* Base: quita márgenes del navegador y define la letra */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Open Sans", Arial, sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--azul_oscuro);
+  background: var(--blanco);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+h1, h2, h3 { font-weight: 600; line-height: 1.25; }
+h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+h3 { font-size: 1.1rem; margin-bottom: .5rem; }
+p { max-width: 70ch; }
+a { color: inherit; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--azul_claro); outline-offset: 3px; }
+
+/* Encabezado: logo a un lado y menú al otro */
+header {
+  display: flex;
+  flex-wrap: wrap;  /* en celular el menú baja */
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem var(--margen_lateral);
+}
+header img { display: block; height: auto; }
+header nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; list-style: none; }
+header nav a {
+  display: block;
+  padding: .4rem 0;
+  font-weight: 400;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+/* Subraya la página actual */
+header nav a:hover, header nav a[aria-current="page"] { border-bottom-color: var(--azul_claro); }
+
+/* Banda del título con punta hexagonal */
+main { flex: 1; }
+h1 {
+  position: relative;
+  overflow: hidden;
+  color: var(--blanco);
+  background: var(--azul_oscuro);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  padding: 4rem max(7rem, 22%) 4rem var(--margen_lateral);
+  border-bottom: 6px solid var(--azul_claro);
+}
+h1::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; right: 0;
+  width: 18%;
+  background: var(--azul_claro);
+  clip-path: polygon(55% 0, 100% 0, 100% 100%, 55% 100%, 0 50%);
+}
+
+/* Bloques de contenido, con fondo alternado */
+section { padding: 3rem var(--margen_lateral); }
+section:nth-of-type(even) { background: var(--fondo_suave); }
+
+/* Pie de página */
+footer { color: var(--blanco); background: var(--azul_oscuro); padding: 2rem var(--margen_lateral) 5.5rem; }
+
+/* Botón flotante de WhatsApp */
+#boton_whatsapp {
+  position: fixed;
+  right: 1rem; bottom: 1rem;
+  padding: .75rem 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--blanco);
+  background: var(--negro);
+  border: 2px solid var(--azul_claro);
+  border-radius: 2rem;
+}

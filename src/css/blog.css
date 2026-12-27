@@ -1,0 +1,9 @@
+/* Artículos en una columna cómoda para leer */
+article {
+  max-width: 45rem;
+  margin-bottom: 2rem;
+  padding-top: 1rem;
+  border-top: 4px solid var(--azul_claro);
+}
+/* Fecha más pequeña */
+article time { font-size: .9rem; font-weight: 400; }

@@ -1,0 +1,14 @@
+/* Botones: "Contáctanos" y accesos rápidos */
+#presentacion ~ p a, main li a {
+  display: inline-block;
+  margin-top: .5rem;
+  padding: .7rem 1.4rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--azul_claro);
+  border-radius: 4px;
+}
+#presentacion ~ p a:hover, main li a:hover { color: var(--blanco); background: var(--azul_oscuro); }
+
+/* Accesos en fila */
+main ul { display: flex; flex-wrap: wrap; gap: .75rem; list-style: none; }
