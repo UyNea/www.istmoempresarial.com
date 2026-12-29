@@ -8,3 +8,191 @@ section[aria-labelledby="equipo"] {
 section[aria-labelledby="equipo"] h2 { grid-column: 1 / -1; margin: 0; }
 /* Línea de marca sobre cada persona */
 article { border-top: 4px solid var(--azul_claro); padding-top: 1rem; }
+
+body.pagina_inicio {
+  position: relative;
+  isolation: isolate;
+  color: var(--azul_oscuro);
+  background: var(--fondo_suave);
+}
+
+body.pagina_inicio::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: #07162f center / cover no-repeat;
+  transition: opacity .5s ease;
+}
+
+body.pagina_inicio.modo-oscuro {
+  color: var(--blanco);
+  background: #07162f;
+}
+
+body.pagina_inicio.modo-oscuro::before {
+  opacity: .8;
+  background-image: url("../assets/red-neuronal.svg");
+}
+
+body.pagina_inicio section {
+  background: var(--blanco);
+}
+
+body.pagina_inicio section:nth-of-type(even) {
+  background: var(--fondo_suave);
+}
+
+body.pagina_inicio.modo-oscuro > header,
+body.pagina_inicio.modo-oscuro section {
+  background: transparent;
+}
+
+body.pagina_inicio.modo-oscuro header a,
+body.pagina_inicio footer a {
+  color: var(--blanco);
+}
+
+body.pagina_inicio.modo-oscuro h1 {
+  background: rgba(7, 22, 47, .65);
+}
+
+/* Reserva espacio para el control y lo posiciona respecto al encabezado. */
+body.pagina_inicio > header {
+  position: relative;
+  padding-right: calc(var(--margen_lateral) + 3.75rem);
+}
+
+/* El logo negro se usa sobre el tema claro por su mayor contraste. */
+body.pagina_inicio .logo-modo-claro {
+  display: block;
+}
+
+/* La variante blanca permanece oculta mientras el tema sea claro. */
+body.pagina_inicio .logo-modo-oscuro {
+  display: none;
+}
+
+/* Al activar el tema oscuro, CSS intercambia las imágenes sin JavaScript extra. */
+body.pagina_inicio.modo-oscuro .logo-modo-claro {
+  display: none;
+}
+
+body.pagina_inicio.modo-oscuro .logo-modo-oscuro {
+  display: block;
+}
+
+body.pagina_inicio #boton_tema {
+  position: absolute;
+  top: 1rem;
+  right: var(--margen_lateral);
+  z-index: 1;
+  margin: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  background: transparent;
+  border: 2px solid currentColor;
+  border-radius: 2rem;
+  cursor: pointer;
+  transition: color .2s ease, background-color .2s ease;
+}
+
+body.pagina_inicio #boton_tema .icono-tema {
+  display: none;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+body.pagina_inicio.modo-oscuro #boton_tema .icono-luna,
+body.pagina_inicio:not(.modo-oscuro) #boton_tema .icono-sol {
+  display: inline;
+}
+
+body.pagina_inicio #boton_tema:hover {
+  color: var(--blanco);
+  background: var(--azul_oscuro);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body.pagina_inicio.animar-tema > header,
+body.pagina_inicio.animar-tema main > h1,
+body.pagina_inicio.animar-tema main > section,
+body.pagina_inicio.animar-tema > footer,
+body.pagina_inicio.animar-tema > #boton_whatsapp {
+  animation: aparecer .7s ease-out both;
+}
+
+body.pagina_inicio.animar-tema main > h1 { animation-delay: .12s; }
+body.pagina_inicio.animar-tema main > section:nth-of-type(1) { animation-delay: .28s; }
+body.pagina_inicio.animar-tema main > section:nth-of-type(2) { animation-delay: .44s; }
+body.pagina_inicio.animar-tema > footer { animation-delay: .56s; }
+body.pagina_inicio.animar-tema > #boton_whatsapp { animation-delay: .68s; }
+
+body.pagina_inicio.animar-tema header nav li {
+  animation: aparecer .5s ease-out both;
+}
+body.pagina_inicio.animar-tema header nav li:nth-child(2) { animation-delay: .05s; }
+body.pagina_inicio.animar-tema header nav li:nth-child(3) { animation-delay: .1s; }
+body.pagina_inicio.animar-tema header nav li:nth-child(4) { animation-delay: .15s; }
+body.pagina_inicio.animar-tema header nav li:nth-child(5) { animation-delay: .2s; }
+body.pagina_inicio.animar-tema header nav li:nth-child(6) { animation-delay: .25s; }
+body.pagina_inicio.animar-tema header nav li:nth-child(7) { animation-delay: .3s; }
+body.pagina_inicio.animar-tema header nav li:nth-child(8) { animation-delay: .35s; }
+body.pagina_inicio.animar-tema header nav li:nth-child(9) { animation-delay: .4s; }
+
+/* Botones: "Contáctanos" y accesos rápidos */
+#presentacion ~ p a, main li a {
+  display: inline-block;
+  margin-top: .5rem;
+  padding: .7rem 1.4rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--azul_claro);
+  border-radius: 4px;
+}
+#presentacion ~ p a:hover, main li a:hover { color: var(--blanco); background: var(--azul_oscuro); }
+body.pagina_inicio main li a,
+body.pagina_inicio #presentacion ~ p a,
+body.pagina_inicio #boton_whatsapp {
+  transition: transform .2s ease, background-color .2s ease;
+}
+body.pagina_inicio main li a:hover,
+body.pagina_inicio #presentacion ~ p a:hover,
+body.pagina_inicio #boton_whatsapp:hover {
+  transform: translateY(-3px);
+}
+
+/* Accesos en fila */
+main ul { display: flex; flex-wrap: wrap; gap: .75rem; list-style: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  body.pagina_inicio::before {
+    transition: none;
+  }
+
+  body.pagina_inicio.modo-oscuro::before {
+    background-image: none;
+  }
+
+  body.pagina_inicio *,
+  body.pagina_inicio *::before,
+  body.pagina_inicio *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

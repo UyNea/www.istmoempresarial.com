@@ -8,10 +8,20 @@
   <link rel="stylesheet" href="../css/comunes.css">
   <link rel="stylesheet" href="../css/index.css">
 </head>
-<body>
+<body class="pagina_inicio">
   <!-- Encabezado: se repite en todas las páginas -->
   <header>
-    <a href="index.html"><img src="img/logo_istmo.svg" alt="ISTMO Empresarial" width="180"></a>
+    <button id="boton_tema" type="button" aria-label="Activar modo oscuro" aria-pressed="false" title="Activar modo oscuro">
+      <span class="icono-tema icono-luna" aria-hidden="true">☾</span>
+      <span class="icono-tema icono-sol" aria-hidden="true">☀</span>
+    </button>
+    <!-- CSS muestra el logo negro en modo claro y el blanco en modo oscuro. -->
+    <a class="logo-sitio" href="index.html">
+      <!-- Esta versión contrasta con el fondo claro. -->
+      <img class="logo-modo-claro" src="../assets/logo-istmo-negro.png" alt="ISTMO Empresarial" width="180">
+      <!-- Esta versión contrasta con el fondo oscuro. -->
+      <img class="logo-modo-oscuro" src="../assets/logo-istmo-blanco.png" alt="ISTMO Empresarial" width="180">
+    </a>
     <nav aria-label="Menú principal">
       <ul>
         <li><a href="index.html" aria-current="page">Inicio</a></li>
@@ -54,7 +64,31 @@
   </footer>
 
   <!-- Botón flotante: reemplazar las X por el número real -->
-  <a id="boton_whatsapp" href="https://wa.me/57XXXXXXXXXX" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+  <a id="boton_whatsapp" href="https://wa.me/57 3137947931" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
   <!-- JS: <script src="js/principal.js"></script> -->
+  <script>
+    // Alterna el tema, actualiza el botón y reinicia la animación de entrada.
+    const botonTema = document.getElementById("boton_tema");
+    let temporizadorAnimacion;
+
+    botonTema.addEventListener("click", function () {
+      const modoOscuro = document.body.classList.toggle("modo-oscuro");
+      botonTema.setAttribute("aria-pressed", modoOscuro);
+      const etiqueta = modoOscuro
+        ? "Activar modo claro"
+        : "Activar modo oscuro";
+      botonTema.setAttribute("aria-label", etiqueta);
+      botonTema.setAttribute("title", etiqueta);
+
+      // Reinicia la clase para que la animación ocurra en ambos sentidos.
+      document.body.classList.remove("animar-tema");
+      void document.body.offsetWidth;
+      document.body.classList.add("animar-tema");
+      clearTimeout(temporizadorAnimacion);
+      temporizadorAnimacion = setTimeout(function () {
+        document.body.classList.remove("animar-tema");
+      }, 1500);
+    });
+  </script>
 </body>
 </html>

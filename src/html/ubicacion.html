@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="ISTMO Empresarial: consultoría y tecnología. Ubicación.">
   <title>Ubicación | ISTMO Empresarial</title>
-  <!-- CSS: <link rel="stylesheet" href="css/estilos.css"> -->
+  <link rel="stylesheet" href="../css/comunes.css">
+  <link rel="stylesheet" href="../css/ubicacion.css">
 </head>
 <body>
   <!-- Encabezado: se repite en todas las páginas -->
@@ -33,7 +34,7 @@
 <section aria-labelledby="mapa">
   <h2 id="mapa">Mapa de cobertura</h2>
   <div id="mapa_cobertura">
-    <p>Aquí irá el mapa interactivo.</p>
+    <div id="map" role="application" aria-label="Mapa de cobertura"></div>
   </div>
 </section>
 
@@ -76,5 +77,27 @@
   <!-- Botón flotante: reemplazar las X por el número real -->
   <a id="boton_whatsapp" href="https://wa.me/57XXXXXXXXXX" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
   <!-- JS: <script src="js/principal.js"></script> -->
+  <script>
+    function initMap() {
+      // Ejemplo: Itagüí, Antioquia
+      const ubicacion = { lat: 6.1846, lng: -75.5991 };
+
+      const map = new google.maps.Map(document.getElementById("map"), {
+        center: ubicacion,
+        zoom: 15,
+      });
+
+      new google.maps.Marker({
+        position: ubicacion,
+        map: map,
+        title: "Punto de referencia",
+      });
+    }
+  </script>
+  <script
+    src="https://maps.googleapis.com/maps/api/js?key=TU_API_KEY&amp;callback=initMap"
+    async
+    defer
+  ></script>
 </body>
 </html>
