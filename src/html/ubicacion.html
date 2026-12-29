@@ -7,11 +7,21 @@
   <title>Ubicación | ISTMO Empresarial</title>
   <link rel="stylesheet" href="../css/comunes.css">
   <link rel="stylesheet" href="../css/ubicacion.css">
+  <!-- Carga la lógica compartida para cambiar y recordar el tema. -->
+  <script src="../js/tema.js" defer></script>
 </head>
 <body>
   <!-- Encabezado: se repite en todas las páginas -->
   <header>
-    <a href="index.html"><img src="img/logo_istmo.svg" alt="ISTMO Empresarial" width="180"></a>
+    <!-- El botón y los logos compartidos funcionan igual en todas las páginas. -->
+    <button id="boton_tema" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false" title="Cambiar a modo oscuro">
+      <span class="icono-tema icono-luna" aria-hidden="true">☾</span>
+      <span class="icono-tema icono-sol" aria-hidden="true">☀</span>
+    </button>
+    <a class="logo-sitio" href="index.html">
+      <img class="logo-modo-claro" src="../assets/logo-istmo-negro.png" alt="ISTMO Empresarial" width="180">
+      <img class="logo-modo-oscuro" src="../assets/logo-istmo-blanco.png" alt="ISTMO Empresarial" width="180">
+    </a>
     <nav aria-label="Menú principal">
       <ul>
         <li><a href="index.html">Inicio</a></li>
@@ -76,7 +86,6 @@
 
   <!-- Botón flotante: reemplazar las X por el número real -->
   <a id="boton_whatsapp" href="https://wa.me/57XXXXXXXXXX" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
-  <!-- JS: <script src="js/principal.js"></script> -->
   <script>
     function initMap() {
       // Ejemplo: Itagüí, Antioquia

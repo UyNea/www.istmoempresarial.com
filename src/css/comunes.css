@@ -90,3 +90,157 @@ footer { color: var(--blanco); background: var(--azul_oscuro); padding: 2rem var
   border: 2px solid var(--azul_claro);
   border-radius: 2rem;
 }
+
+/* Reserva espacio en el encabezado para el control de tema en la esquina. */
+body > header {
+  position: relative;
+  padding-right: calc(var(--margen_lateral) + 3.75rem);
+}
+
+/* Mantiene la red animada detrás del contenido en todas las páginas. */
+body {
+  position: relative;
+  isolation: isolate;
+  transition: color .4s ease, background-color .4s ease;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: #07162f url("../assets/red-neuronal.svg") center / cover no-repeat;
+  transition: opacity .5s ease;
+}
+
+/* El tema oscuro muestra la red y aclara el texto general. */
+body.modo-oscuro {
+  color: var(--blanco);
+  background: #07162f;
+}
+
+body.modo-oscuro::before {
+  opacity: .8;
+}
+
+/* Deja ver el fondo animado a través de encabezado y secciones. */
+body.modo-oscuro > header,
+body.modo-oscuro section {
+  background: transparent;
+}
+
+body.modo-oscuro h1 {
+  background: rgba(7, 22, 47, .65);
+}
+
+/* Usa el logo oscuro en tema claro y el blanco en tema oscuro. */
+body .logo-modo-claro {
+  display: block;
+}
+
+body .logo-modo-oscuro {
+  display: none;
+}
+
+body.modo-oscuro .logo-modo-claro {
+  display: none;
+}
+
+body.modo-oscuro .logo-modo-oscuro {
+  display: block;
+}
+
+/* Coloca y dibuja el botón de tema en la esquina superior derecha. */
+body #boton_tema {
+  position: absolute;
+  top: 1rem;
+  right: var(--margen_lateral);
+  z-index: 1;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  background: transparent;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color .2s ease, background-color .2s ease;
+}
+
+/* Muestra el sol en claro y la luna en oscuro. */
+body #boton_tema .icono-tema {
+  display: none;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+body:not(.modo-oscuro) #boton_tema .icono-sol,
+body.modo-oscuro #boton_tema .icono-luna {
+  display: inline;
+}
+
+body #boton_tema:hover {
+  color: var(--blanco);
+  background: var(--azul_oscuro);
+}
+
+/* Anima la entrada del contenido cada vez que se cambia de modo. */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body.animar-tema > header,
+body.animar-tema main > h1,
+body.animar-tema main > section,
+body.animar-tema > footer,
+body.animar-tema > #boton_whatsapp {
+  animation: aparecer .7s ease-out both;
+}
+
+body.animar-tema main > h1 { animation-delay: .12s; }
+body.animar-tema main > section:nth-of-type(1) { animation-delay: .28s; }
+body.animar-tema main > section:nth-of-type(2) { animation-delay: .44s; }
+body.animar-tema > footer { animation-delay: .56s; }
+body.animar-tema > #boton_whatsapp { animation-delay: .68s; }
+
+/* Hace que los enlaces del menú aparezcan uno tras otro. */
+body.animar-tema header nav li {
+  animation: aparecer .5s ease-out both;
+}
+body.animar-tema header nav li:nth-child(2) { animation-delay: .05s; }
+body.animar-tema header nav li:nth-child(3) { animation-delay: .1s; }
+body.animar-tema header nav li:nth-child(4) { animation-delay: .15s; }
+body.animar-tema header nav li:nth-child(5) { animation-delay: .2s; }
+body.animar-tema header nav li:nth-child(6) { animation-delay: .25s; }
+body.animar-tema header nav li:nth-child(7) { animation-delay: .3s; }
+body.animar-tema header nav li:nth-child(8) { animation-delay: .35s; }
+body.animar-tema header nav li:nth-child(9) { animation-delay: .4s; }
+
+/* Respeta la preferencia del sistema para reducir el movimiento. */
+@media (prefers-reduced-motion: reduce) {
+  body,
+  body::before {
+    transition: none;
+  }
+
+  body.modo-oscuro::before {
+    background-image: none;
+  }
+
+  body.animar-tema *,
+  body.animar-tema *::before,
+  body.animar-tema *::after {
+    animation: none !important;
+  }
+}
