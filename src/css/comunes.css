@@ -132,8 +132,8 @@ body::before {
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  opacity: 0;
-  background: #07162f url("../assets/red-neuronal.svg") center / cover no-repeat;
+  opacity: .64;
+  background: #fff url("../assets/indicadores-bolsa.svg") center / cover no-repeat;
   transition: opacity .5s ease;
 }
 
@@ -145,12 +145,23 @@ body.modo-oscuro {
 
 body.modo-oscuro::before {
   opacity: .8;
+  background-color: #07162f;
+  background-image: url("../assets/red-neuronal.svg");
 }
 
 /* Deja ver el fondo animado a través de encabezado y secciones. */
 body.modo-oscuro > header,
 body.modo-oscuro section {
   background: transparent;
+}
+
+/* Conserva el gráfico visible sin perder contraste en las secciones claras. */
+body:not(.modo-oscuro) section {
+  background-color: rgba(255, 255, 255, .68);
+}
+
+body:not(.modo-oscuro) section:nth-of-type(even) {
+  background-color: rgba(243, 246, 248, .74);
 }
 
 body.modo-oscuro h1 {
@@ -182,7 +193,7 @@ body.modo-oscuro .logo-modo-oscuro {
 body #boton_tema {
   position: absolute;
   top: 1rem;
-  right: calc(var(--margen_lateral) + 8rem);
+  right: calc(var(--margen_lateral) + 8rem - 1cm);
   z-index: 1;
   width: 2.75rem;
   height: 2.75rem;
@@ -295,7 +306,7 @@ body.animar-tema header nav li:nth-child(9) { animation-delay: .4s; }
     transition: none;
   }
 
-  body.modo-oscuro::before {
+  body::before {
     background-image: none;
   }
 

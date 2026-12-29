@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="azul" x1="140" y1="680" x2="1435" y2="95" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1d2940" stop-opacity=".14"/>
+      <stop offset=".58" stop-color="#00b0df"/>
+      <stop offset="1" stop-color="#00b0df" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="rojo" x1="130" y1="390" x2="1450" y2="165" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e43b67" stop-opacity=".3"/>
+      <stop offset=".62" stop-color="#e43b67"/>
+      <stop offset="1" stop-color="#e43b67" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="verde" x1="135" y1="770" x2="1480" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#77bd38" stop-opacity=".2"/>
+      <stop offset=".6" stop-color="#77bd38"/>
+      <stop offset="1" stop-color="#77bd38" stop-opacity=".6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cuadrícula muy tenue para mantener el fondo limpio y empresarial. -->
+  <g stroke="#1d2940" stroke-opacity=".045" stroke-width="1">
+    <path d="M80 160H1520M80 280H1520M80 400H1520M80 520H1520M80 640H1520M80 760H1520"/>
+    <path d="M160 120V800M320 120V800M480 120V800M640 120V800M800 120V800M960 120V800M1120 120V800M1280 120V800M1440 120V800"/>
+  </g>
+
+  <!-- Flecha azul ascendente con pequeños pulsos que avanzan por la tendencia. -->
+  <g stroke="url(#azul)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M140 680L280 530L400 600L590 380L740 470L910 290L1040 350L1275 155L1435 95" opacity=".3"/>
+    <path d="M140 680L280 530L400 600L590 380L740 470L910 290L1040 350L1275 155L1435 95"
+          stroke-dasharray="18 30" opacity=".8">
+      <animate attributeName="stroke-dashoffset" from="0" to="-96" dur="3s" repeatCount="indefinite"/>
+    </path>
+    <path d="M1388 101L1435 95L1412 136" stroke-width="12"/>
+  </g>
+  <circle r="9" fill="#00b0df" opacity=".8">
+    <animateMotion dur="8s" repeatCount="indefinite" path="M140 680L280 530L400 600L590 380L740 470L910 290L1040 350L1275 155L1435 95"/>
+  </circle>
+
+  <!-- Flecha coral: una segunda serie de mercado con su propio ritmo. -->
+  <g stroke="url(#rojo)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M130 390L290 480L470 350L640 445L800 305L970 365L1140 235L1320 285L1450 165" opacity=".28"/>
+    <path d="M130 390L290 480L470 350L640 445L800 305L970 365L1140 235L1320 285L1450 165"
+          stroke-dasharray="18 30" opacity=".8">
+      <animate attributeName="stroke-dashoffset" from="0" to="-96" dur="3.6s" begin="-1.2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M1404 169L1450 165L1432 207" stroke-width="12"/>
+  </g>
+  <circle r="9" fill="#e43b67" opacity=".8">
+    <animateMotion dur="9s" begin="-3s" repeatCount="indefinite" path="M130 390L290 480L470 350L640 445L800 305L970 365L1140 235L1320 285L1450 165"/>
+  </circle>
+
+  <!-- Flecha verde ascendente para completar la composición de indicadores. -->
+  <g stroke="url(#verde)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M135 770L310 660L470 720L660 560L830 640L1010 475L1180 535L1360 390L1480 360" opacity=".28"/>
+    <path d="M135 770L310 660L470 720L660 560L830 640L1010 475L1180 535L1360 390L1480 360"
+          stroke-dasharray="18 30" opacity=".8">
+      <animate attributeName="stroke-dashoffset" from="0" to="-96" dur="4.2s" begin="-2.4s" repeatCount="indefinite"/>
+    </path>
+    <path d="M1436 375L1480 360L1445 417" stroke-width="12"/>
+  </g>
+  <circle r="9" fill="#77bd38" opacity=".8">
+    <animateMotion dur="10s" begin="-5s" repeatCount="indefinite" path="M135 770L310 660L470 720L660 560L830 640L1010 475L1180 535L1360 390L1480 360"/>
+  </circle>
+</svg>
