@@ -40,6 +40,8 @@ header {
   padding: 1rem var(--margen_lateral);
 }
 header img { display: block; height: auto; }
+/* Mantiene el logo y la barra superior con el mismo tamaño que Inicio. */
+.logo-sitio img { width: 140px; }
 header nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; list-style: none; }
 header nav a {
   display: block;
@@ -81,20 +83,40 @@ footer { color: var(--blanco); background: var(--azul_oscuro); padding: 2rem var
 /* Botón flotante de WhatsApp */
 #boton_whatsapp {
   position: fixed;
-  right: 1rem; bottom: 1rem;
+  right: 1rem;
+  bottom: 1rem;
   padding: .75rem 1.25rem;
   font-weight: 600;
   text-decoration: none;
   color: var(--blanco);
-  background: var(--negro);
-  border: 2px solid var(--azul_claro);
+  background-color: #25d366;
+  border: 2px solid #1ebe5a;
   border-radius: 2rem;
+  animation: flotar 3.1s ease-in-out infinite;
 }
 
-/* Reserva espacio en el encabezado para el control de tema en la esquina. */
+@keyframes flotar {
+  0%, 100% {
+    transform: translateY(0);
+    border-radius: 2rem;
+    box-shadow: 0 0 .45rem rgba(37, 211, 102, .65), 0 0 1rem rgba(37, 211, 102, .35);
+  }
+  50% {
+    transform: translateY(-10px);
+    border-radius: 1.2rem 2rem 1.2rem 2rem;
+    box-shadow: 0 0 .8rem rgba(37, 211, 102, .95), 0 0 1.8rem rgba(37, 211, 102, .65);
+  }
+}
+
+#boton_whatsapp:hover {
+  animation-play-state: paused;
+}
+
+/* Reserva espacio independiente para los dos controles de la esquina derecha. */
 body > header {
   position: relative;
-  padding-right: calc(var(--margen_lateral) + 3.75rem);
+  --ancho-controles: 11rem;
+  padding-right: calc(var(--margen_lateral) + var(--ancho-controles));
 }
 
 /* Mantiene la red animada detrás del contenido en todas las páginas. */
@@ -152,11 +174,15 @@ body.modo-oscuro .logo-modo-oscuro {
   display: block;
 }
 
-/* Coloca y dibuja el botón de tema en la esquina superior derecha. */
+/* ==================================================
+   BOTÓN DE CAMBIO DE TEMA
+   ================================================== */
+
+/* Se ubica a la izquierda del botón de inicio de sesión. */
 body #boton_tema {
   position: absolute;
   top: 1rem;
-  right: var(--margen_lateral);
+  right: calc(var(--margen_lateral) + 8rem);
   z-index: 1;
   width: 2.75rem;
   height: 2.75rem;
@@ -184,6 +210,35 @@ body.modo-oscuro #boton_tema .icono-luna {
 }
 
 body #boton_tema:hover {
+  color: var(--blanco);
+  background: var(--azul_oscuro);
+}
+
+/* ==================================================
+   BOTÓN DE INICIO DE SESIÓN
+   ================================================== */
+
+/* Reservado para una integración futura y separado del botón de tema. */
+body #boton_iniciar_sesion {
+  position: absolute;
+  top: 1rem;
+  right: calc(var(--margen_lateral) - 2cm);
+  z-index: 1;
+  height: 2.75rem;
+  margin: 0;
+  padding: .55rem 1rem;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  background: transparent;
+  border: 2px solid currentColor;
+  border-radius: 2rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .2s ease, background-color .2s ease;
+}
+
+body #boton_iniciar_sesion:hover {
   color: var(--blanco);
   background: var(--azul_oscuro);
 }
@@ -229,6 +284,12 @@ body.animar-tema header nav li:nth-child(9) { animation-delay: .4s; }
 
 /* Respeta la preferencia del sistema para reducir el movimiento. */
 @media (prefers-reduced-motion: reduce) {
+  #boton_whatsapp {
+    animation: none;
+    border-radius: 2rem;
+    box-shadow: 0 0 .45rem rgba(37, 211, 102, .65), 0 0 1rem rgba(37, 211, 102, .35);
+  }
+
   body,
   body::before {
     transition: none;
