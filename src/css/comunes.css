@@ -9,6 +9,13 @@
   --blanco: #ffffff;
   --fondo_suave: #f3f6f8;
   --margen_lateral: max(1.25rem, (100% - 68rem) / 2);
+  /* Duraciones editables para cada etapa de la transición a Portafolio. */
+  --transicion-cubierta: 460ms;
+  --transicion-formacion: 760ms;
+  --transicion-brillo: 300ms;
+  --transicion-permanencia: 900ms;
+  --transicion-desaparicion: 650ms;
+  --transicion-revelado: 900ms;
 }
 
 /* Base: quita márgenes del navegador y define la letra */
@@ -80,31 +87,56 @@ section:nth-of-type(even) { background: var(--fondo_suave); }
 /* Pie de página */
 footer { color: var(--blanco); background: var(--azul_oscuro); padding: 2rem var(--margen_lateral) 5.5rem; }
 
+/* Organiza los iconos enlazados de las redes sociales en una sola fila. */
+footer .redes-sociales {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-top: .75rem;
+}
+
+footer .redes-sociales a {
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  transition: transform .2s ease, filter .2s ease;
+}
+
+footer .redes-sociales img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+footer .redes-sociales a:hover {
+  transform: translateY(-3px);
+  filter: drop-shadow(0 0 .35rem rgba(0, 176, 223, .65));
+}
+
 /* Botón flotante de WhatsApp */
 #boton_whatsapp {
   position: fixed;
-  right: 1rem;
+  right: calc(1rem + 1cm);
   bottom: 1rem;
-  padding: .75rem 1.25rem;
-  font-weight: 600;
-  text-decoration: none;
-  color: var(--blanco);
-  background-color: #25d366;
-  border: 2px solid #1ebe5a;
-  border-radius: 2rem;
+  display: block;
+  width: 4.05rem;
+  height: 4.05rem;
+  border-radius: 50%;
+  background: url("../img/boton-whatsapp.png") center / contain no-repeat;
   animation: flotar 3.1s ease-in-out infinite;
 }
 
 @keyframes flotar {
   0%, 100% {
     transform: translateY(0);
-    border-radius: 2rem;
-    box-shadow: 0 0 .45rem rgba(37, 211, 102, .65), 0 0 1rem rgba(37, 211, 102, .35);
+    filter: drop-shadow(0 0 .4rem rgba(37, 211, 102, .7))
+      drop-shadow(0 0 .8rem rgba(37, 211, 102, .35));
   }
   50% {
     transform: translateY(-10px);
-    border-radius: 1.2rem 2rem 1.2rem 2rem;
-    box-shadow: 0 0 .8rem rgba(37, 211, 102, .95), 0 0 1.8rem rgba(37, 211, 102, .65);
+    filter: drop-shadow(0 0 .7rem rgba(37, 211, 102, .95))
+      drop-shadow(0 0 1.5rem rgba(37, 211, 102, .7));
   }
 }
 
@@ -254,6 +286,141 @@ body #boton_iniciar_sesion:hover {
   background: var(--azul_oscuro);
 }
 
+/* ==================================================
+   TRANSICIÓN DE IDENTIDAD HACIA PORTAFOLIO
+   ================================================== */
+
+/* La capa cubre la ventana y permanece encima del contenido durante el cambio. */
+.transicion-portafolio {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #07162f;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--transicion-revelado) ease,
+    visibility 0s linear var(--transicion-revelado);
+}
+
+/* Su aparición cubre primero la página con el azul exacto del favicon. */
+.transicion-portafolio.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity var(--transicion-cubierta) ease,
+    visibility 0s;
+}
+
+/* Al terminar la entrada en Portafolio, el fondo se desvanece para revelar el contenido. */
+.transicion-portafolio.revelando {
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--transicion-revelado) ease-in-out,
+    visibility 0s linear var(--transicion-revelado);
+}
+
+/* Centra el símbolo y lo amplía sin alterar la proporción del favicon original. */
+.transicion-portafolio-simbolo {
+  position: relative;
+  width: clamp(9rem, 24vw, 15rem);
+  aspect-ratio: 1;
+}
+
+/* Cada archivo contiene una región del símbolo aislada desde los píxeles originales. */
+.transicion-portafolio-mitad {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition:
+    transform var(--transicion-formacion) cubic-bezier(.22, .72, .22, 1),
+    opacity 240ms ease-out;
+}
+
+/* Las dos máscaras comparten el mismo lienzo y encajan por los espacios negativos reales. */
+.transicion-portafolio-mitad-izquierda {
+  transform: translateX(calc(-50vw - 100%));
+}
+
+.transicion-portafolio-mitad-derecha {
+  transform: translateX(calc(50vw + 100%));
+}
+
+/* Las piezas llegan al centro y reconstruyen el símbolo sin deformarlo. */
+.transicion-portafolio.formando .transicion-portafolio-mitad {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* El recorrido inverso devuelve cada pieza rígida a su posición de origen. */
+.transicion-portafolio.separando .transicion-portafolio-mitad {
+  opacity: 0;
+  transition:
+    transform var(--transicion-formacion) cubic-bezier(.78, 0, .78, .28),
+    opacity var(--transicion-desaparicion) ease-in-out;
+}
+
+.transicion-portafolio.separando .transicion-portafolio-mitad-izquierda {
+  transform: translateX(calc(-50vw - 100%));
+}
+
+.transicion-portafolio.separando .transicion-portafolio-mitad-derecha {
+  transform: translateX(calc(50vw + 100%));
+}
+
+/* La versión completa nueva cubre la unión y mantiene intacta la silueta original. */
+.transicion-portafolio-logo-completo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease-out;
+}
+
+.transicion-portafolio.unido .transicion-portafolio-logo-completo {
+  opacity: 1;
+}
+
+/* La transparencia del recurso hace que el resplandor afecte solo a los trazos blancos. */
+.transicion-portafolio-logo-brillo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+  filter:
+    drop-shadow(0 0 2px rgba(255, 255, 255, .85))
+    drop-shadow(0 0 8px rgba(94, 190, 255, .45));
+  transition: opacity var(--transicion-brillo) ease-out;
+}
+
+.transicion-portafolio.unido .transicion-portafolio-logo-brillo {
+  opacity: .8;
+}
+
+/* Bloquea clics en la página, pero deja accesible la capa de transición. */
+body.transicion-portafolio-activa > :not(.transicion-portafolio) {
+  pointer-events: none;
+  user-select: none;
+}
+
 /* Anima la entrada del contenido cada vez que se cambia de modo. */
 @keyframes aparecer {
   from {
@@ -295,10 +462,22 @@ body.animar-tema header nav li:nth-child(9) { animation-delay: .4s; }
 
 /* Respeta la preferencia del sistema para reducir el movimiento. */
 @media (prefers-reduced-motion: reduce) {
+  .transicion-portafolio,
+  .transicion-portafolio.visible,
+  .transicion-portafolio.revelando,
+  .transicion-portafolio-simbolo,
+  .transicion-portafolio-mitad {
+    transition-duration: 1ms;
+  }
+
+  footer .redes-sociales a {
+    transition: none;
+  }
+
   #boton_whatsapp {
     animation: none;
-    border-radius: 2rem;
-    box-shadow: 0 0 .45rem rgba(37, 211, 102, .65), 0 0 1rem rgba(37, 211, 102, .35);
+    filter: drop-shadow(0 0 .4rem rgba(37, 211, 102, .7))
+      drop-shadow(0 0 .8rem rgba(37, 211, 102, .35));
   }
 
   body,
