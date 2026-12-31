@@ -10,12 +10,10 @@
   --fondo_suave: #f3f6f8;
   --margen_lateral: max(1.25rem, (100% - 68rem) / 2);
   /* Duraciones editables para cada etapa de la transición a Portafolio. */
-  --transicion-cubierta: 460ms;
-  --transicion-formacion: 760ms;
-  --transicion-brillo: 300ms;
-  --transicion-permanencia: 900ms;
-  --transicion-desaparicion: 650ms;
-  --transicion-revelado: 900ms;
+  --transicion-cubierta: 620ms;
+  --transicion-formacion: 1500ms;
+  --transicion-brillo: 420ms;
+  --transicion-revelado: 1600ms;
 }
 
 /* Base: quita márgenes del navegador y define la letra */
@@ -303,7 +301,7 @@ body #boton_iniciar_sesion:hover {
   visibility: hidden;
   pointer-events: none;
   transition:
-    opacity var(--transicion-revelado) ease,
+    opacity var(--transicion-revelado) cubic-bezier(.4, 0, .2, 1),
     visibility 0s linear var(--transicion-revelado);
 }
 
@@ -313,24 +311,69 @@ body #boton_iniciar_sesion:hover {
   visibility: visible;
   pointer-events: auto;
   transition:
-    opacity var(--transicion-cubierta) ease,
+    opacity var(--transicion-cubierta) cubic-bezier(.4, 0, .2, 1),
     visibility 0s;
 }
 
-/* Al terminar la entrada en Portafolio, el fondo se desvanece para revelar el contenido. */
+/* El destino solo desvanece la cubierta azul; no vuelve a dibujar ni animar el logo. */
 .transicion-portafolio.revelando {
   opacity: 0;
   pointer-events: none;
   transition:
-    opacity var(--transicion-revelado) ease-in-out,
+    opacity var(--transicion-revelado) cubic-bezier(.22, 1, .36, 1),
     visibility 0s linear var(--transicion-revelado);
 }
 
 /* Centra el símbolo y lo amplía sin alterar la proporción del favicon original. */
 .transicion-portafolio-simbolo {
   position: relative;
-  width: clamp(9rem, 24vw, 15rem);
+  width: clamp(12rem, 34vw, 22rem);
   aspect-ratio: 1;
+}
+
+.transicion-portafolio-simbolo > img {
+  z-index: 1;
+}
+
+/* El halo aparece solo en el encaje y expande la luz detrás del símbolo original. */
+.transicion-portafolio-simbolo::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(128, 211, 255, .48) 0%,
+    rgba(74, 166, 255, .24) 38%,
+    transparent 74%
+  );
+  opacity: 0;
+  transform: scale(.72);
+  pointer-events: none;
+}
+
+.transicion-portafolio.destello .transicion-portafolio-simbolo::before {
+  animation: destello-encaje var(--transicion-brillo) cubic-bezier(.16, 1, .3, 1) both;
+}
+
+@keyframes destello-encaje {
+  0% {
+    opacity: 0;
+    transform: scale(.72);
+  }
+  24% {
+    opacity: .95;
+    transform: scale(1);
+  }
+  66% {
+    opacity: .68;
+    transform: scale(1.18);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.42);
+  }
 }
 
 /* Cada archivo contiene una región del símbolo aislada desde los píxeles originales. */
@@ -356,26 +399,61 @@ body #boton_iniciar_sesion:hover {
   transform: translateX(calc(50vw + 100%));
 }
 
-/* Las piezas llegan al centro y reconstruyen el símbolo sin deformarlo. */
+/* Las piezas llegan rápido, frenan de forma visible y luego encajan con un chasquido. */
 .transicion-portafolio.formando .transicion-portafolio-mitad {
   opacity: 1;
-  transform: translateX(0);
 }
 
-/* El recorrido inverso devuelve cada pieza rígida a su posición de origen. */
-.transicion-portafolio.separando .transicion-portafolio-mitad {
-  opacity: 0;
-  transition:
-    transform var(--transicion-formacion) cubic-bezier(.78, 0, .78, .28),
-    opacity var(--transicion-desaparicion) ease-in-out;
+.transicion-portafolio.formando .transicion-portafolio-mitad-izquierda {
+  animation: encajar-izquierda var(--transicion-formacion) linear both;
 }
 
-.transicion-portafolio.separando .transicion-portafolio-mitad-izquierda {
-  transform: translateX(calc(-50vw - 100%));
+.transicion-portafolio.formando .transicion-portafolio-mitad-derecha {
+  animation: encajar-derecha var(--transicion-formacion) linear both;
 }
 
-.transicion-portafolio.separando .transicion-portafolio-mitad-derecha {
-  transform: translateX(calc(50vw + 100%));
+@keyframes encajar-izquierda {
+  0% {
+    transform: translateX(calc(-50vw - 100%));
+    animation-timing-function: cubic-bezier(.4, 0, .2, 1);
+  }
+  68% {
+    transform: translateX(-2.4rem);
+    animation-timing-function: cubic-bezier(.4, 0, .2, 1);
+  }
+  82% {
+    transform: translateX(-1rem);
+    animation-timing-function: cubic-bezier(.4, 0, .2, 1);
+  }
+  88% {
+    transform: translateX(-.5rem);
+    animation-timing-function: cubic-bezier(.4, 0, .2, 1);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes encajar-derecha {
+  0% {
+    transform: translateX(calc(50vw + 100%));
+    animation-timing-function: cubic-bezier(.4, 0, .2, 1);
+  }
+  68% {
+    transform: translateX(2.4rem);
+    animation-timing-function: cubic-bezier(.4, 0, .2, 1);
+  }
+  82% {
+    transform: translateX(1rem);
+    animation-timing-function: cubic-bezier(.4, 0, .2, 1);
+  }
+  88% {
+    transform: translateX(.5rem);
+    animation-timing-function: cubic-bezier(.4, 0, .2, 1);
+  }
+  100% {
+    transform: translateX(0);
+  }
 }
 
 /* La versión completa nueva cubre la unión y mantiene intacta la silueta original. */
@@ -388,7 +466,7 @@ body #boton_iniciar_sesion:hover {
   object-fit: contain;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 180ms ease-out;
+  transition: opacity 240ms ease-out;
 }
 
 .transicion-portafolio.unido .transicion-portafolio-logo-completo {
@@ -406,13 +484,14 @@ body #boton_iniciar_sesion:hover {
   opacity: 0;
   pointer-events: none;
   filter:
-    drop-shadow(0 0 2px rgba(255, 255, 255, .85))
-    drop-shadow(0 0 8px rgba(94, 190, 255, .45));
-  transition: opacity var(--transicion-brillo) ease-out;
+    drop-shadow(0 0 6px rgba(255, 255, 255, 1))
+    drop-shadow(0 0 24px rgba(133, 211, 255, 1))
+    drop-shadow(0 0 50px rgba(55, 155, 255, .9));
+  transition: opacity 240ms ease-out;
 }
 
 .transicion-portafolio.unido .transicion-portafolio-logo-brillo {
-  opacity: .8;
+  opacity: 1;
 }
 
 /* Bloquea clics en la página, pero deja accesible la capa de transición. */

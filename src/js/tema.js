@@ -57,12 +57,10 @@ botonTema.addEventListener("click", function () {
   };
   const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const tiempos = {
-    cubierta: leerDuracion("--transicion-cubierta", 460),
-    formacion: leerDuracion("--transicion-formacion", 760),
-    brillo: leerDuracion("--transicion-brillo", 300),
-    permanencia: leerDuracion("--transicion-permanencia", 900),
-    desaparicion: leerDuracion("--transicion-desaparicion", 650),
-    revelado: leerDuracion("--transicion-revelado", 900),
+    cubierta: leerDuracion("--transicion-cubierta", 620),
+    formacion: leerDuracion("--transicion-formacion", 1500),
+    brillo: leerDuracion("--transicion-brillo", 420),
+    revelado: leerDuracion("--transicion-revelado", 1200),
   };
   const rutaPortafolio = /(?:^|\/)portafolio\.html$/i;
   let capaTransicion = null;
@@ -83,8 +81,8 @@ botonTema.addEventListener("click", function () {
     return url.origin === window.location.origin && rutaPortafolio.test(url.pathname);
   }
 
-  // Crea la cubierta y, si corresponde, las dos piezas gráficas de la transición.
-  function crearCapa(incluirSimbolo = true) {
+  // Crea la cubierta con el logo opcional y sus clases iniciales antes de mostrarla.
+  function crearCapa(incluirSimbolo = true, clasesIniciales = []) {
     const capa = document.createElement("div");
     capa.className = "transicion-portafolio";
     capa.setAttribute("role", "status");
@@ -93,6 +91,7 @@ botonTema.addEventListener("click", function () {
     capa.tabIndex = -1;
 
     if (!incluirSimbolo) {
+      capa.classList.add(...clasesIniciales);
       document.body.appendChild(capa);
       return capa;
     }
@@ -124,6 +123,7 @@ botonTema.addEventListener("click", function () {
     simbolo.appendChild(brillo);
 
     capa.appendChild(simbolo);
+    capa.classList.add(...clasesIniciales);
     document.body.appendChild(capa);
     return capa;
   }
@@ -181,7 +181,7 @@ botonTema.addEventListener("click", function () {
     temporizadores.push(temporizador);
   }
 
-  // Cubre la página, une las piezas y las devuelve por su recorrido inverso.
+  // Forma y hace brillar el logo una sola vez; la cubierta permanece hasta el destino.
   function iniciarSalida(urlDestino) {
     if (paginaBloqueada) return;
 
@@ -191,21 +191,25 @@ botonTema.addEventListener("click", function () {
     document.addEventListener("click", bloquearClics, true);
 
     // Respaldo: una falla en una fase nunca deja detenida la navegación.
-    const duracionSalida =
-      tiempos.cubierta + tiempos.formacion + tiempos.brillo +
-      tiempos.permanencia + Math.max(tiempos.formacion, tiempos.desaparicion);
+    const duracionSalida = tiempos.cubierta + tiempos.formacion + tiempos.brillo;
     despuesDe(duracionSalida + 1200, () => navegarA(urlDestino));
 
+    let piezasEncajadas = 0;
+    function terminarEncaje(evento) {
+      if (evento.animationName !== "encajar-izquierda" &&
+          evento.animationName !== "encajar-derecha") return;
+
+      piezasEncajadas += 1;
+      if (piezasEncajadas !== 2) return;
+
+      capaTransicion.removeEventListener("animationend", terminarEncaje);
+      capaTransicion.classList.add("unido", "destello");
+      despuesDe(tiempos.brillo, () => navegarA(urlDestino));
+    }
+
+    capaTransicion.addEventListener("animationend", terminarEncaje);
     despuesDe(tiempos.cubierta, () => {
       capaTransicion.classList.add("formando");
-      despuesDe(tiempos.formacion, () => {
-        capaTransicion.classList.add("unido");
-        despuesDe(tiempos.brillo + tiempos.permanencia, () => {
-          capaTransicion.classList.remove("unido");
-          capaTransicion.classList.add("separando");
-          despuesDe(Math.max(tiempos.formacion, tiempos.desaparicion), () => navegarA(urlDestino));
-        });
-      });
     });
   }
 
@@ -235,20 +239,18 @@ botonTema.addEventListener("click", function () {
     return Number(marca);
   }
 
-  // En Portafolio se desvanece la cubierta; la animación del logo ya ocurrió al salir.
+  // Mantiene el símbolo unido sin repetir el movimiento y desvanece logo y cubierta juntos.
   function iniciarEntrada() {
-    capaTransicion = crearCapa(false);
-    capaTransicion.classList.add("visible");
+    capaTransicion = crearCapa(true, ["visible", "unido"]);
     bloquearPagina();
     document.addEventListener("click", bloquearClics, true);
 
     // Respaldo para retirar la cubierta aunque no ocurra el fundido esperado.
-    despuesDe(tiempos.cubierta + tiempos.revelado + 900, desbloquearPagina);
+    despuesDe(tiempos.revelado + 900, desbloquearPagina);
 
-    despuesDe(tiempos.cubierta, () => {
-      capaTransicion.classList.add("revelando");
-      despuesDe(tiempos.revelado, desbloquearPagina);
-    });
+    void capaTransicion.offsetWidth;
+    capaTransicion.classList.add("revelando");
+    despuesDe(tiempos.revelado, desbloquearPagina);
   }
 
   // Intercepta solo clics normales en enlaces internos a Portafolio.
