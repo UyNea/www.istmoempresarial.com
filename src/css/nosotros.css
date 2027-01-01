@@ -1,10 +1,114 @@
-/* Equipo directivo en columnas que se acomodan solas */
+/* Presentación y equipo en superficies independientes de lectura. */
+.nosotros-presentacion {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.seccion-etiqueta {
+  margin-bottom: .6rem;
+  color: #087c9d;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+
+.nosotros-presentacion h2 { margin-bottom: .8rem; color: var(--azul_oscuro); }
+.nosotros-presentacion > div > p:last-child { color: #526174; }
+
+.nosotros-imagen {
+  overflow: hidden;
+  border: 1px solid rgba(29, 41, 64, .12);
+  border-radius: 1.1rem;
+  background: #e8eff4;
+  box-shadow: 0 1rem 2.5rem rgba(7, 22, 47, .12);
+}
+
+.nosotros-imagen img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.nosotros-filosofia {
+  border-left: 5px solid var(--azul_claro);
+  background: linear-gradient(110deg, #f3f6f8, #eaf8fb) !important;
+}
+
+.nosotros-filosofia blockquote {
+  max-width: 58rem;
+  color: var(--azul_oscuro);
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.45;
+}
+
 section[aria-labelledby="equipo"] {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 76rem;
+  margin: 0 auto;
 }
-/* El título ocupa todo el ancho */
+
 section[aria-labelledby="equipo"] h2 { grid-column: 1 / -1; margin: 0; }
-/* Línea de marca sobre cada persona */
-article { border-top: 4px solid var(--azul_claro); padding-top: 1rem; }
+.persona-tarjeta {
+  min-width: 0;
+  min-height: 14rem;
+  padding: 1.35rem;
+  border: 1px solid rgba(29, 41, 64, .11);
+  border-top: 3px solid var(--azul_claro);
+  border-radius: .9rem;
+  background: rgba(255, 255, 255, .92);
+  box-shadow: 0 .6rem 1.8rem rgba(7, 22, 47, .06);
+}
+
+.persona-avatar {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  color: #06243a;
+  background: #d7f4fb;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.persona-tarjeta h3 { margin-bottom: .4rem; color: var(--azul_oscuro); font-size: 1rem; }
+.persona-tarjeta p { color: #526174; font-size: .9rem; }
+
+body.modo-oscuro .nosotros-presentacion h2,
+body.modo-oscuro .nosotros-filosofia blockquote,
+body.modo-oscuro .persona-tarjeta h3 { color: var(--blanco); }
+
+body.modo-oscuro .nosotros-presentacion > div > p:last-child,
+body.modo-oscuro .persona-tarjeta p { color: #c1d0df; }
+
+body.modo-oscuro .nosotros-filosofia {
+  background: linear-gradient(110deg, #102744, #12344c) !important;
+}
+
+body.modo-oscuro .persona-tarjeta {
+  border-color: rgba(255, 255, 255, .13);
+  border-top-color: var(--azul_claro);
+  background: #102744;
+}
+
+@media (max-width: 900px) {
+  section[aria-labelledby="equipo"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 650px) {
+  .nosotros-presentacion { grid-template-columns: 1fr; }
+  .nosotros-imagen img { aspect-ratio: 4 / 3; }
+}
+
+@media (max-width: 480px) {
+  section[aria-labelledby="equipo"] { grid-template-columns: 1fr; }
+}

@@ -29,3 +29,96 @@ button {
   cursor: pointer;
 }
 button:hover { color: var(--blanco); background: var(--azul_oscuro); }
+
+/* Formulario y datos de contacto en columnas, con campos fáciles de completar. */
+main > section[aria-labelledby="escribenos"] { display: block; }
+.contactos-distribucion {
+  display: grid;
+  grid-template-columns: minmax(14rem, .65fr) minmax(0, 1.35fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 4rem);
+  max-width: 68rem;
+  margin: 2rem auto 0;
+}
+
+#formulario-contacto { max-width: 100%; }
+#formulario-contacto label { display: block; margin-bottom: .3rem; }
+#formulario-contacto input:not([type="checkbox"]),
+#formulario-contacto select,
+#formulario-contacto textarea {
+  min-height: 2.9rem;
+  border: 1px solid #758196;
+  border-radius: .5rem;
+}
+
+#formulario-contacto textarea { resize: vertical; }
+#formulario-contacto input:focus-visible,
+#formulario-contacto select:focus-visible,
+#formulario-contacto textarea:focus-visible { outline: 3px solid var(--azul_claro); outline-offset: 2px; }
+
+#formulario-contacto .contacto-consentimiento {
+  display: flex;
+  align-items: flex-start;
+  gap: .55rem;
+}
+
+#formulario-contacto .contacto-consentimiento input { margin-top: .45rem; }
+#formulario-contacto .contacto-consentimiento label { margin: 0; }
+#formulario-contacto button[type="submit"] { border-radius: 999px; }
+.contacto-nota { margin-top: .8rem; color: #526174; font-size: .85rem; }
+.contacto-politica { margin: -.5rem 0 1rem; color: #526174; font-size: .82rem; }
+
+.contactos-directos {
+  grid-column: 1;
+  grid-row: 1;
+  padding: 1.5rem;
+  border: 1px solid rgba(29, 41, 64, .12);
+  border-left: 3px solid var(--azul_claro);
+  border-radius: .85rem;
+  background: rgba(243, 246, 248, .8);
+}
+
+.contactos-directos h3 { margin-bottom: 1.25rem; }
+.contactos-directos h4 { margin: 1.5rem 0 .65rem; font-size: .95rem; }
+.contactos-directos p { margin-top: .8rem; color: #526174; font-weight: 400; }
+.contactos-directos a { overflow-wrap: anywhere; color: #075d79; font-weight: 600; }
+
+.contactos-redes {
+  display: flex;
+  gap: .7rem;
+}
+
+.contactos-redes a {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--azul_oscuro);
+}
+
+.contactos-redes img { display: block; width: 1.35rem; height: 1.35rem; object-fit: contain; }
+#formulario-contacto { grid-column: 2; grid-row: 1; }
+
+body.modo-oscuro #formulario-contacto input:not([type="checkbox"]),
+body.modo-oscuro #formulario-contacto select,
+body.modo-oscuro #formulario-contacto textarea {
+  color: var(--blanco);
+  background: #102744;
+}
+
+body.modo-oscuro .contactos-directos { background: rgba(16, 39, 68, .9); }
+body.modo-oscuro .contactos-directos { border-color: rgba(255, 255, 255, .14); }
+body.modo-oscuro .contactos-directos p,
+body.modo-oscuro .contacto-nota,
+body.modo-oscuro .contacto-politica { color: #c1d0df; }
+body.modo-oscuro .contactos-directos a { color: #58d5f1; }
+body.modo-oscuro .contactos-redes a { background: #07162f; }
+
+@media (max-width: 680px) {
+  .contactos-distribucion { grid-template-columns: 1fr; }
+  .contactos-directos,
+  #formulario-contacto { grid-column: 1; }
+  .contactos-directos { grid-row: 2; }
+  #formulario-contacto { grid-row: 1; }
+}

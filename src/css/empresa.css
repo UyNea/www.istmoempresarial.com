@@ -1,8 +1,144 @@
-/* Valores como etiquetas */
-main ul { display: flex; flex-wrap: wrap; gap: .75rem; list-style: none; }
-main li {
-  padding: .4rem 1rem;
-  font-weight: 400;
-  border: 2px solid var(--azul_claro);
-  border-radius: 4px;
+/* Índice interno para saltar a secciones y seguir el punto de lectura. */
+.indice-interno {
+  position: sticky;
+  z-index: 20;
+  top: 4.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .35rem .7rem;
+  padding: .8rem var(--margen_lateral);
+  border-bottom: 1px solid rgba(29, 41, 64, .1);
+  background: rgba(255, 255, 255, .95);
+  backdrop-filter: blur(12px);
+}
+
+.indice-interno a {
+  padding: .35rem .65rem;
+  border-radius: 999px;
+  color: var(--azul_oscuro);
+  font-size: .83rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.indice-interno a[aria-current="location"] {
+  color: #06243a;
+  background: #bdeefa;
+}
+
+.empresa-proposito {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  max-width: 76rem;
+  margin: 0 auto;
+  scroll-margin-top: 7rem;
+}
+
+.empresa-tarjeta {
+  position: relative;
+  min-height: 16rem;
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  border: 1px solid rgba(29, 41, 64, .1);
+  border-radius: 1.1rem;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 .8rem 2.1rem rgba(7, 22, 47, .07);
+}
+
+.empresa-indice {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: #087c9d;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+}
+
+.empresa-tarjeta h2 { margin-bottom: .6rem; color: var(--azul_oscuro); }
+.empresa-tarjeta p { color: #526174; }
+
+section[aria-labelledby="valores"] {
+  max-width: 76rem;
+  margin: 0 auto;
+  scroll-margin-top: 7rem;
+}
+
+.empresa-valores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .9rem;
+}
+
+.empresa-valores article {
+  display: flex;
+  min-height: 8rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: .55rem;
+  padding: 1rem;
+  border: 1px solid rgba(29, 41, 64, .1);
+  border-radius: .9rem;
+  background: rgba(255, 255, 255, .9);
+}
+
+.empresa-valores article > span {
+  color: #087c9d;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.empresa-valores h3 { margin: 0; color: var(--azul_oscuro); font-size: 1rem; }
+
+main > section[aria-labelledby="objetivos"],
+main > section[aria-labelledby="sostenibilidad"] {
+  max-width: 76rem;
+  margin: 0 auto;
+  scroll-margin-top: 7rem;
+}
+
+main > section[aria-labelledby="objetivos"] p,
+main > section[aria-labelledby="sostenibilidad"] p {
+  padding: 1rem 1.15rem;
+  border-left: 3px solid var(--azul_claro);
+  color: #526174;
+  background: rgba(243, 246, 248, .9);
+}
+
+main > section[aria-labelledby="calidad"] {
+  margin: 1rem var(--margen_lateral) 2rem;
+  border-radius: 1rem;
+  color: var(--blanco);
+  background: var(--azul_oscuro) !important;
+  scroll-margin-top: 7rem;
+}
+
+main > section[aria-labelledby="calidad"] h2 { color: var(--blanco); }
+main > section[aria-labelledby="calidad"] p { color: #e0edf5; }
+
+body.modo-oscuro .indice-interno {
+  border-color: rgba(255, 255, 255, .12);
+  background: rgba(7, 22, 47, .96);
+}
+
+body.modo-oscuro .indice-interno a { color: var(--blanco); }
+body.modo-oscuro .indice-interno a[aria-current="location"] { color: #06243a; background: #bdeefa; }
+body.modo-oscuro .empresa-tarjeta,
+body.modo-oscuro .empresa-valores article { border-color: rgba(255, 255, 255, .12); background: #102744; }
+body.modo-oscuro .empresa-tarjeta h2,
+body.modo-oscuro .empresa-valores h3 { color: var(--blanco); }
+body.modo-oscuro .empresa-tarjeta p,
+body.modo-oscuro main > section[aria-labelledby="objetivos"] p,
+body.modo-oscuro main > section[aria-labelledby="sostenibilidad"] p { color: #c1d0df; }
+body.modo-oscuro main > section[aria-labelledby="objetivos"] p,
+body.modo-oscuro main > section[aria-labelledby="sostenibilidad"] p { background: #102744; }
+
+@media (max-width: 750px) {
+  .empresa-proposito { grid-template-columns: 1fr; }
+  .empresa-valores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 450px) {
+  .indice-interno { justify-content: flex-start; }
+  .empresa-valores { grid-template-columns: 1fr; }
 }

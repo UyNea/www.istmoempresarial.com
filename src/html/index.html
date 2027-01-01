@@ -9,75 +9,104 @@
   <link rel="icon" type="image/png" sizes="64x64" href="../img/favicon.png">
   <link rel="stylesheet" href="../css/comunes.css">
   <link rel="stylesheet" href="../css/index.css">
-  <!-- Carga la lógica compartida para cambiar y recordar el tema. -->
+  <script src="../js/comunes.js" defer></script>
+  <script src="../js/interacciones.js" defer></script>
   <script src="../js/tema.js" defer></script>
 </head>
 <body class="pagina_inicio">
-  <!-- Encabezado: se repite en todas las páginas -->
-  <header>
-    <!-- El botón cambia entre el tema claro y el oscuro. -->
-    <button id="boton_tema" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false" title="Cambiar a modo oscuro">
-      <span class="icono-tema icono-luna" aria-hidden="true">☾</span>
-      <span class="icono-tema icono-sol" aria-hidden="true">☀</span>
-    </button>
-    <!-- Este botón no ejecuta ninguna acción por el momento. -->
-    <button id="boton_iniciar_sesion" type="button">Iniciar sesión</button>
-    <!-- El CSS alterna estas versiones según el modo actual. -->
-    <a class="logo-sitio" href="index.html">
-      <!-- Esta versión contrasta con el fondo claro. -->
-      <img class="logo-modo-claro" src="../assets/logo-istmo-negro.png" alt="ISTMO Empresarial" width="140">
-      <!-- Esta versión contrasta con el fondo oscuro. -->
-      <img class="logo-modo-oscuro" src="../assets/logo-istmo-blanco.png" alt="ISTMO Empresarial" width="140">
-    </a>
-    <nav aria-label="Menú principal">
-      <ul>
-        <li><a href="index.html" aria-current="page">Inicio</a></li>
-        <li><a href="nosotros.html">Nosotros</a></li>
-        <li><a href="empresa.html">Empresa</a></li>
-        <li><a href="servicios.html">Servicios</a></li>
-        <li><a href="portafolio.html">Portafolio</a></li>
-        <li><a href="ubicacion.html">Ubicación</a></li>
-        <li><a href="testimonios.html">Testimonios</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="contactos.html">Contactos</a></li>
-      </ul>
-    </nav>
-  </header>
+  <header id="site-header" class="site-header"></header>
 
   <!-- Contenido propio de esta página -->
-  <main>
-<h1>¡Trabajar rico, de manera estratégica!</h1>
+  <main class="inicio">
+    <section class="inicio-hero" aria-labelledby="inicio-titulo">
+      <canvas id="red-neuronal" class="inicio-red" aria-hidden="true"></canvas>
+      <div class="inicio-hero-contenido">
+        <p class="inicio-etiqueta">ISTMO EMPRESARIAL <span aria-hidden="true">/</span> CONSULTORÍA Y ESTRATEGIA</p>
+        <h1 id="inicio-titulo">¡Trabajar rico, de manera estratégica!</h1>
+        <p class="inicio-descripcion">Acompañamos a emprendedores y microempresarios para generar cambio y progreso.</p>
+        <div class="inicio-acciones">
+          <a class="inicio-boton-principal" href="contactos.html">Contáctanos</a>
+          <a class="inicio-boton-secundario" href="servicios.html">Ver servicios <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <figure class="inicio-visual">
+        <img
+          src="../img/portadaportal.jpeg"
+          alt="Sala empresarial con panel gráfico de los pilares de consultoría de ISTMO"
+          fetchpriority="high"
+        >
+        <figcaption>Consultoría para MiPyMes y territorios</figcaption>
+      </figure>
+    </section>
 
-<section aria-labelledby="presentacion">
-  <h2 id="presentacion">Imaginar + Potenciar = Crecer</h2>
-  <p>Acompañamos a emprendedores y microempresarios para generar cambio y progreso.</p>
-  <p><a href="contactos.html">Contáctanos</a></p>
-</section>
+    <section class="inicio-proceso" aria-labelledby="proceso-titulo">
+      <div class="inicio-seccion-cabecera">
+        <p class="inicio-etiqueta">NUESTRO PROPÓSITO</p>
+        <h2 id="proceso-titulo">Imaginar + Potenciar = Crecer</h2>
+        <p>Una idea central expresada en tres momentos.</p>
+      </div>
+      <ol class="proceso-pasos">
+        <li class="proceso-paso"><span>01</span><h3>Imaginar</h3><p>[POR APROBAR] Explorar ideas y oportunidades.</p></li>
+        <li class="proceso-paso"><span>02</span><h3>Potenciar</h3><p>[POR APROBAR] Dar forma a prioridades y posibilidades.</p></li>
+        <li class="proceso-paso"><span>03</span><h3>Crecer</h3><p>[POR APROBAR] Avanzar con una ruta de trabajo acordada.</p></li>
+      </ol>
+    </section>
 
-<section aria-labelledby="accesos">
-  <h2 id="accesos">Conoce ISTMO</h2>
-  <ul>
-    <li><a href="nosotros.html">Quiénes somos</a></li>
-    <li><a href="servicios.html">Nuestros servicios</a></li>
-    <li><a href="portafolio.html">Portafolio</a></li>
-  </ul>
-</section>
+    <section class="inicio-accesos" aria-labelledby="accesos">
+      <div class="inicio-seccion-cabecera">
+        <p class="inicio-etiqueta">CONOCE ISTMO</p>
+        <h2 id="accesos">Ideas que se convierten en acción</h2>
+        <p>Explora nuestra visión, soluciones y proyectos.</p>
+      </div>
+      <div class="inicio-tarjetas">
+        <a class="inicio-tarjeta" href="nosotros.html">
+          <span class="inicio-numero">01</span>
+          <h3>Quiénes somos</h3>
+          <p>Conoce a ISTMO y la manera estratégica en que acompañamos a nuestros clientes.</p>
+          <span class="inicio-enlace">Conócenos <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="inicio-tarjeta" href="servicios.html">
+          <span class="inicio-numero">02</span>
+          <h3>Nuestros servicios</h3>
+          <p>Descubre alternativas de consultoría y gestión para impulsar tus iniciativas.</p>
+          <span class="inicio-enlace">Ver servicios <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="inicio-tarjeta" href="portafolio.html">
+          <span class="inicio-numero">03</span>
+          <h3>Portafolio</h3>
+          <p>Explora nuestras opciones y prepara una solicitud de información o cotización.</p>
+          <span class="inicio-enlace">Explorar portafolio <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="inicio-credenciales" aria-labelledby="credenciales">
+      <div class="inicio-credenciales-texto">
+        <p class="inicio-etiqueta">FORMACIÓN PROFESIONAL</p>
+        <h2 id="credenciales">Conocimiento para generar valor</h2>
+        <p>Credenciales profesionales en marketing ágil y consultoría empresarial.</p>
+      </div>
+      <div class="inicio-insignias">
+        <figure>
+          <img
+            src="../img/Brief-Branding-20261230T012551Z-1-001/Brief-Branding/Branding/certificaciones/cer1.png"
+            alt="Insignia Agile Marketing Certified Associate de CertJoin"
+            loading="lazy"
+          >
+          <figcaption>Agile Marketing Certified Associate</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="../img/Brief-Branding-20261230T012551Z-1-001/Brief-Branding/Branding/certificaciones/cer2.png"
+            alt="Insignia Expert Consultant ECEC Essentials Certified de Certiorange"
+            loading="lazy"
+          >
+          <figcaption>Expert Consultant ECEC</figcaption>
+        </figure>
+      </div>
+    </section>
   </main>
 
-  <!-- Pie de página: se repite en todas las páginas -->
-  <footer>
-    <p>&copy; 2027 ISTMO Empresarial</p>
-    <p><a href="https://www.istmoempresarial.com">www.istmoempresarial.com</a></p>
-    <!-- Cada icono abre el perfil social correspondiente en otra pestaña. -->
-    <nav class="redes-sociales" aria-label="Redes sociales de ISTMO">
-      <a href="https://www.facebook.com/share/1AKS7NsNaC/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de ISTMO Empresarial"><img src="../img/facebook.png" alt=""></a>
-      <a href="https://x.com/ISTMOCOLOMBIA" target="_blank" rel="noopener noreferrer" aria-label="X de ISTMO Colombia"><img src="../img/x.png" alt=""></a>
-      <a href="https://www.instagram.com/istmocolombiaempresarial?utm_source=qr&amp;cnvx=cGpwa285MjExbjI3" target="_blank" rel="noopener noreferrer" aria-label="Instagram de ISTMO Colombia"><img src="../img/instagram.png" alt=""></a>
-    </nav>
-  </footer>
-
-  <!-- Botón flotante: reemplazar las X por el número real -->
-  <a id="boton_whatsapp" href="https://wa.me/+573169853362" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
-  </a>
+  <footer id="site-footer" class="site-footer"></footer>
 </body>
 </html>

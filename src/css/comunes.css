@@ -82,6 +82,30 @@ h1::after {
 section { padding: 3rem var(--margen_lateral); }
 section:nth-of-type(even) { background: var(--fondo_suave); }
 
+/* Presenta los banners del kit de marca sin recortar sus composiciones. */
+.branding-visual {
+  width: min(68rem, calc(100% - 2.5rem));
+  margin: clamp(1.5rem, 3vw, 2.5rem) auto;
+  overflow: hidden;
+  border: 1px solid rgba(29, 41, 64, .12);
+  border-radius: 1.25rem;
+  background: var(--blanco);
+  box-shadow: 0 1rem 2.5rem rgba(7, 22, 47, .12);
+}
+
+.branding-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.branding-visual--compact { max-width: 46rem; }
+
+body.modo-oscuro .branding-visual {
+  border-color: rgba(255, 255, 255, .16);
+  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, .28);
+}
+
 /* Pie de página */
 footer { color: var(--blanco); background: var(--azul_oscuro); padding: 2rem var(--margen_lateral) 5.5rem; }
 
@@ -115,7 +139,7 @@ footer .redes-sociales a:hover {
 /* Botón flotante de WhatsApp */
 #boton_whatsapp {
   position: fixed;
-  right: calc(1rem + 1cm);
+  right: 1.25rem;
   bottom: 1rem;
   display: block;
   width: 4.05rem;
@@ -140,13 +164,6 @@ footer .redes-sociales a:hover {
 
 #boton_whatsapp:hover {
   animation-play-state: paused;
-}
-
-/* Reserva espacio independiente para los dos controles de la esquina derecha. */
-body > header {
-  position: relative;
-  --ancho-controles: 11rem;
-  padding-right: calc(var(--margen_lateral) + var(--ancho-controles));
 }
 
 /* Mantiene la red animada detrás del contenido en todas las páginas. */
@@ -219,12 +236,9 @@ body.modo-oscuro .logo-modo-oscuro {
    BOTÓN DE CAMBIO DE TEMA
    ================================================== */
 
-/* Se ubica a la izquierda del botón de inicio de sesión. */
+/* El control de tema forma parte de la fila flexible del encabezado. */
 body #boton_tema {
-  position: absolute;
-  top: 1rem;
-  right: calc(var(--margen_lateral) + 8rem - 1cm);
-  z-index: 1;
+  position: static;
   width: 2.75rem;
   height: 2.75rem;
   margin: 0;
@@ -251,35 +265,6 @@ body.modo-oscuro #boton_tema .icono-luna {
 }
 
 body #boton_tema:hover {
-  color: var(--blanco);
-  background: var(--azul_oscuro);
-}
-
-/* ==================================================
-   BOTÓN DE INICIO DE SESIÓN
-   ================================================== */
-
-/* Reservado para una integración futura y separado del botón de tema. */
-body #boton_iniciar_sesion {
-  position: absolute;
-  top: 1rem;
-  right: calc(var(--margen_lateral) - 2cm);
-  z-index: 1;
-  height: 2.75rem;
-  margin: 0;
-  padding: .55rem 1rem;
-  color: inherit;
-  font: inherit;
-  font-weight: 600;
-  background: transparent;
-  border: 2px solid currentColor;
-  border-radius: 2rem;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: color .2s ease, background-color .2s ease;
-}
-
-body #boton_iniciar_sesion:hover {
   color: var(--blanco);
   background: var(--azul_oscuro);
 }
@@ -525,6 +510,7 @@ body.animar-tema main > section:nth-of-type(1) { animation-delay: .28s; }
 body.animar-tema main > section:nth-of-type(2) { animation-delay: .44s; }
 body.animar-tema > footer { animation-delay: .56s; }
 body.animar-tema > #boton_whatsapp { animation-delay: .68s; }
+body.animar-tema .banda-titulo { animation-delay: .12s; }
 
 /* Hace que los enlaces del menú aparezcan uno tras otro. */
 body.animar-tema header nav li {
@@ -573,4 +559,338 @@ body.animar-tema header nav li:nth-child(9) { animation-delay: .4s; }
   body.animar-tema *::after {
     animation: none !important;
   }
+}
+
+/* Navegación compartida, fija y adaptable. */
+body > .site-header {
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(.65rem, 1.7vw, 1.5rem);
+  min-height: 5.25rem;
+  padding: .75rem var(--margen_lateral);
+  border-bottom: 1px solid rgba(29, 41, 64, .09);
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 .25rem 1.2rem rgba(7, 22, 47, .06);
+  backdrop-filter: blur(16px);
+  transition: min-height .24s ease, padding .24s ease, background-color .24s ease;
+}
+
+body > .site-header.encabezado-compacto {
+  min-height: 4.35rem;
+  padding-top: .45rem;
+  padding-bottom: .45rem;
+}
+
+body.modo-oscuro > .site-header {
+  border-color: rgba(255, 255, 255, .12);
+  background: rgba(7, 22, 47, .94);
+}
+
+.logo-sitio { display: block; width: 8.75rem; }
+.logo-sitio img { width: 100%; }
+
+body > .site-header nav { min-width: 0; }
+body > .site-header nav ul {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: clamp(.35rem, .8vw, .8rem);
+  list-style: none;
+}
+
+body > .site-header nav a {
+  padding: .4rem .1rem;
+  color: var(--azul_oscuro);
+  font-size: clamp(.72rem, .82vw, .86rem);
+  white-space: nowrap;
+}
+
+body.modo-oscuro > .site-header nav a { color: var(--blanco); }
+body > .site-header nav a:hover,
+body > .site-header nav a[aria-current="page"] { border-bottom-color: var(--azul_claro); }
+
+.controles-encabezado {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+}
+
+.boton-iniciar-sesion {
+  min-height: 2.75rem;
+  padding: .5rem .85rem;
+  border: 1px solid rgba(29, 41, 64, .35);
+  border-radius: 999px;
+  color: var(--azul_oscuro);
+  background: transparent;
+  font: 600 .82rem "Open Sans", Arial, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.boton-iniciar-sesion:hover {
+  border-color: var(--azul_oscuro);
+  color: var(--blanco);
+  background: var(--azul_oscuro);
+}
+
+body.modo-oscuro .boton-iniciar-sesion {
+  border-color: rgba(255, 255, 255, .55);
+  color: var(--blanco);
+}
+
+.boton-iniciar-sesion .login-compacto { display: none; }
+
+.encabezado-contacto {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: .55rem 1rem;
+  border-radius: 999px;
+  color: #06243a;
+  background: var(--azul_claro);
+  font-size: .88rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.encabezado-contacto:hover { background: #20c1e8; }
+
+.menu-movil {
+  display: none;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  padding: .55rem;
+  border: 1px solid currentColor;
+  border-radius: .65rem;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.menu-movil-icono,
+.menu-movil-icono::before,
+.menu-movil-icono::after {
+  display: block;
+  width: 1.15rem;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.menu-movil-icono { position: relative; }
+.menu-movil-icono::before,
+.menu-movil-icono::after { position: absolute; left: 0; content: ""; }
+.menu-movil-icono::before { top: -.38rem; }
+.menu-movil-icono::after { top: .38rem; }
+.menu-movil-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+
+body { padding-top: 5.25rem; }
+body > main { width: 100%; }
+
+/* Banda de título común con subtítulo y remate geométrico de marca. */
+.banda-titulo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(2.5rem, 5vw, 4.25rem) var(--margen_lateral);
+  border-bottom: 5px solid var(--azul_claro);
+  color: var(--blanco);
+  background: linear-gradient(115deg, #1d2940 0%, #243a5a 74%, #14253f 100%);
+}
+
+.banda-titulo::after {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: clamp(5rem, 16vw, 13rem);
+  height: 100%;
+  background: var(--azul_claro);
+  clip-path: polygon(48% 0, 100% 0, 100% 100%, 48% 100%, 0 50%);
+  content: "";
+  opacity: .9;
+}
+
+.banda-titulo h1 {
+  position: static;
+  max-width: 68rem;
+  margin: 0 auto .45rem;
+  padding: 0;
+  border: 0;
+  color: var(--blanco);
+  background: transparent;
+  font-size: clamp(2rem, 4.3vw, 3.5rem);
+  line-height: 1.12;
+}
+
+.banda-titulo h1::after { display: none; }
+.banda-titulo-subtitulo {
+  position: relative;
+  z-index: 1;
+  max-width: 68rem;
+  margin: 0 auto;
+  color: #e0edf5;
+  font-size: clamp(.98rem, 1.6vw, 1.12rem);
+}
+
+body.modo-oscuro .banda-titulo {
+  background: linear-gradient(115deg, #07162f, #112b49 76%, #0b1c34);
+}
+
+/* Llamado de contacto compartido antes del pie en páginas informativas. */
+.cta-cierre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: 68rem;
+  margin: clamp(2rem, 5vw, 4rem) auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid rgba(0, 176, 223, .25);
+  border-radius: 1.25rem;
+  background: linear-gradient(115deg, #f3f6f8, #eaf8fb);
+}
+
+.cta-cierre-etiqueta {
+  margin-bottom: .35rem;
+  color: #087c9d;
+  font-size: .73rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+
+.cta-cierre h2 { margin-bottom: .35rem; color: var(--azul_oscuro); }
+.cta-cierre a {
+  display: inline-flex;
+  min-height: 2.9rem;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: .55rem;
+  padding: .65rem 1.15rem;
+  border-radius: 999px;
+  color: #06243a;
+  background: var(--azul_claro);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body.modo-oscuro .cta-cierre {
+  border-color: rgba(0, 176, 223, .35);
+  background: linear-gradient(115deg, #102744, #12344c);
+}
+
+body.modo-oscuro .cta-cierre h2 { color: var(--blanco); }
+body.modo-oscuro .cta-cierre > div > p:last-child { color: #c1d0df; }
+
+/* Pie coherente con la identidad y las redes ya incluidas en el sitio. */
+body > .site-footer {
+  margin-top: auto;
+  padding: 2.5rem var(--margen_lateral) 1.5rem;
+  color: var(--blanco);
+  background: var(--azul_oscuro);
+}
+
+.pie-contenido {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  max-width: 68rem;
+  margin: 0 auto;
+}
+
+.pie-marca { font-size: 1.25rem; font-weight: 600; text-decoration: none; }
+.pie-copyright {
+  max-width: 68rem;
+  margin: 1.5rem auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, .2);
+  font-size: .85rem;
+}
+
+body > .site-footer a { color: inherit; }
+body > .site-footer .redes-sociales { margin-top: 0; }
+
+/* Estados de aparición activados al entrar los bloques en pantalla. */
+.revelar {
+  opacity: 0;
+  transform: translateY(1.1rem);
+  transition: opacity .65s ease, transform .65s cubic-bezier(.2, .7, .2, 1);
+}
+
+.revelar.revelado { opacity: 1; transform: translateY(0); }
+
+body.modo-oscuro .revelar { color: var(--blanco); }
+body.modo-oscuro main section { color: var(--blanco); }
+body.modo-oscuro main section h2,
+body.modo-oscuro main section h3 { color: var(--blanco); }
+
+@media (max-width: 1270px) {
+  body > .site-header {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+  }
+
+  .menu-movil { display: inline-flex; }
+  body > .site-header nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    padding: .5rem var(--margen_lateral) 1rem;
+    border-bottom: 1px solid rgba(29, 41, 64, .12);
+    background: var(--blanco);
+    box-shadow: 0 .75rem 1.25rem rgba(7, 22, 47, .1);
+  }
+
+  body.modo-oscuro > .site-header nav {
+    border-color: rgba(255, 255, 255, .14);
+    background: #0d223d;
+  }
+
+  body > .site-header.menu-abierto nav { display: block; }
+  body > .site-header nav ul { flex-wrap: wrap; justify-content: flex-start; gap: .35rem .8rem; }
+  body > .site-header nav a { font-size: .9rem; }
+  .controles-encabezado { grid-column: 4; grid-row: 1; }
+}
+
+@media (max-width: 600px) {
+  body { padding-top: 4.5rem; }
+  body > .site-header {
+    min-height: 4.5rem;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    gap: .4rem;
+    padding-right: .85rem;
+    padding-left: .85rem;
+  }
+  body > .site-header.encabezado-compacto { min-height: 4.1rem; }
+  .logo-sitio { width: 5rem; }
+  .menu-movil { grid-column: 2; grid-row: 1; }
+  .controles-encabezado { grid-column: 3; gap: .3rem; }
+  body #boton_tema { width: 2.3rem; height: 2.3rem; }
+  .boton-iniciar-sesion { min-height: 2.3rem; padding: .35rem .45rem; font-size: .72rem; }
+  .boton-iniciar-sesion .login-completo { display: none; }
+  .boton-iniciar-sesion .login-compacto { display: inline; }
+  .encabezado-contacto { min-height: 2.3rem; padding: .4rem .55rem; font-size: .75rem; }
+  .encabezado-contacto span { display: none; }
+  .pie-contenido { align-items: flex-start; flex-direction: column; gap: 1.25rem; }
+  .cta-cierre { align-items: flex-start; flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .revelar { opacity: 1; transform: none; transition: none; }
+  body > .site-header { transition: none; }
 }

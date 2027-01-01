@@ -1,29 +1,512 @@
-/* Conserva el fondo suave de Inicio cuando el tema claro está activo. */
+/* Fondo suave para separar visualmente el inicio del resto del sitio. */
 body.pagina_inicio:not(.modo-oscuro) {
   background: var(--fondo_suave);
 }
 
-/* Botones: "Contáctanos" y accesos rápidos */
-#presentacion ~ p a, main li a {
-  display: inline-block;
-  margin-top: .5rem;
-  padding: .7rem 1.4rem;
-  font-weight: 600;
-  text-decoration: none;
-  background: var(--azul_claro);
-  border-radius: 4px;
-}
-#presentacion ~ p a:hover, main li a:hover { color: var(--blanco); background: var(--azul_oscuro); }
-body.pagina_inicio main li a,
-body.pagina_inicio #presentacion ~ p a,
-body.pagina_inicio #boton_whatsapp {
-  transition: transform .2s ease, background-color .2s ease;
-}
-body.pagina_inicio main li a:hover,
-body.pagina_inicio #presentacion ~ p a:hover,
-body.pagina_inicio #boton_whatsapp:hover {
-  transform: translateY(-3px);
+.inicio {
+  width: 100%;
+  overflow: hidden;
 }
 
-/* Accesos en fila */
-main ul { display: flex; flex-wrap: wrap; gap: .75rem; list-style: none; }
+/* Hero dividido: texto de marca a la izquierda y banner de campaña a la derecha. */
+.inicio-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  max-width: 88rem;
+  margin: 0 auto;
+  padding: clamp(3.5rem, 7vw, 6.5rem) var(--margen_lateral);
+  background:
+    radial-gradient(ellipse at 86% 12%, rgba(0, 176, 223, .12), transparent 34%),
+    linear-gradient(120deg, rgba(255, 255, 255, .92), rgba(243, 246, 248, .42));
+}
+
+.inicio-etiqueta {
+  margin-bottom: 1rem;
+  color: #087c9d;
+  font-size: .73rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  line-height: 1.5;
+}
+
+.inicio-etiqueta span {
+  padding: 0 .35rem;
+  color: var(--azul_claro);
+}
+
+.inicio-hero h1 {
+  position: static;
+  max-width: 13ch;
+  overflow: visible;
+  margin-bottom: 1.25rem;
+  padding: 0;
+  border: 0;
+  color: var(--azul_oscuro);
+  background: transparent;
+  font-size: clamp(2.55rem, 5vw, 4.65rem);
+  letter-spacing: -.045em;
+  line-height: 1.04;
+}
+
+.inicio-hero h1::after { display: none; }
+
+.inicio-descripcion {
+  max-width: 46ch;
+  color: #526174;
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+}
+
+.inicio-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .85rem 1.4rem;
+  margin-top: 1.8rem;
+}
+
+.inicio-boton-principal,
+.inicio-boton-secundario {
+  display: inline-flex;
+  min-height: 3.2rem;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  padding: .8rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease;
+}
+
+.inicio-boton-principal {
+  color: #06243a;
+  background: var(--azul_claro);
+  box-shadow: 0 .6rem 1.5rem rgba(0, 176, 223, .2);
+}
+
+.inicio-boton-principal:hover {
+  transform: translateY(-2px);
+  background: #20c1e8;
+  box-shadow: 0 .8rem 1.8rem rgba(0, 176, 223, .3);
+}
+
+.inicio-boton-secundario {
+  padding-right: .25rem;
+  padding-left: .25rem;
+  color: var(--azul_oscuro);
+}
+
+.inicio-boton-secundario span,
+.inicio-enlace span {
+  color: #087c9d;
+  transition: transform .22s ease;
+}
+
+.inicio-boton-secundario:hover span {
+  transform: translateX(4px);
+}
+
+.inicio-visual {
+  position: relative;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .62);
+  border-radius: 1.75rem;
+  background: #102744;
+  box-shadow: 0 1.4rem 3.5rem rgba(7, 22, 47, .2);
+}
+
+.inicio-visual::after {
+  position: absolute;
+  inset: 30% 0 0;
+  background: linear-gradient(180deg, transparent, rgba(7, 22, 47, .65));
+  content: "";
+  pointer-events: none;
+}
+
+.inicio-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  object-position: 60% center;
+  transition: transform .7s cubic-bezier(.2, .7, .2, 1);
+}
+
+.inicio-visual:hover img {
+  transform: scale(1.035);
+}
+
+.inicio-visual figcaption {
+  position: absolute;
+  z-index: 1;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+  width: fit-content;
+  max-width: calc(100% - 2rem);
+  padding: .75rem 1rem;
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: 999px;
+  color: var(--blanco);
+  background: rgba(7, 22, 47, .72);
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  backdrop-filter: blur(12px);
+}
+
+.inicio-visual figcaption span:nth-child(even) {
+  width: .3rem;
+  height: .3rem;
+  border-radius: 50%;
+  background: #35d0ec;
+}
+
+/* Tres accesos presentan las secciones principales como tarjetas interactivas. */
+.inicio-accesos {
+  padding: clamp(3.5rem, 7vw, 6rem) var(--margen_lateral);
+  background: rgba(255, 255, 255, .74);
+}
+
+.inicio-seccion-cabecera {
+  max-width: 54rem;
+  margin: 0 auto 2rem;
+}
+
+.inicio-seccion-cabecera .inicio-etiqueta {
+  margin-bottom: .65rem;
+}
+
+.inicio-seccion-cabecera h2,
+.inicio-credenciales h2 {
+  margin-bottom: .65rem;
+  color: var(--azul_oscuro);
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  letter-spacing: -.025em;
+}
+
+.inicio-seccion-cabecera > p:last-child {
+  color: #596a7b;
+}
+
+.inicio-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 74rem;
+  margin: 0 auto;
+}
+
+.inicio-tarjeta {
+  display: flex;
+  min-height: 16rem;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border: 1px solid rgba(29, 41, 64, .1);
+  border-radius: 1.25rem;
+  color: var(--azul_oscuro);
+  background: var(--blanco);
+  box-shadow: 0 .7rem 2rem rgba(7, 22, 47, .045);
+  text-decoration: none;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.inicio-tarjeta:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0, 176, 223, .55);
+  box-shadow: 0 1rem 2.2rem rgba(7, 22, 47, .1);
+}
+
+.inicio-numero {
+  margin-bottom: 1.25rem;
+  color: #0785a7;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+}
+
+.inicio-tarjeta h3 {
+  margin-bottom: .5rem;
+  font-size: 1.25rem;
+}
+
+.inicio-tarjeta p {
+  color: #5b6b7b;
+  font-size: .94rem;
+}
+
+.inicio-enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+  color: #087c9d;
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.inicio-tarjeta:hover .inicio-enlace span {
+  transform: translate(2px, -2px);
+}
+
+/* Las insignias del kit de marca se muestran como credenciales, no como decoración suelta. */
+.inicio-credenciales {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 2rem;
+  margin: 0 var(--margen_lateral) clamp(3rem, 6vw, 5rem);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid rgba(0, 176, 223, .16);
+  border-radius: 1.5rem;
+  background: linear-gradient(120deg, #fff, #edf8fb);
+}
+
+.inicio-credenciales .inicio-etiqueta {
+  margin-bottom: .65rem;
+}
+
+.inicio-credenciales-texto > p:last-child {
+  color: #596a7b;
+  font-size: .92rem;
+}
+
+.inicio-insignias {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.25rem;
+}
+
+.inicio-insignias figure {
+  display: flex;
+  min-width: 11rem;
+  flex: 1 1 11rem;
+  align-items: center;
+  gap: .8rem;
+  padding: .85rem;
+  border: 1px solid rgba(29, 41, 64, .08);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, .82);
+}
+
+.inicio-insignias img {
+  width: 4.5rem;
+  height: 4.5rem;
+  flex: 0 0 4.5rem;
+  object-fit: contain;
+}
+
+.inicio-insignias figcaption {
+  color: var(--azul_oscuro);
+  font-size: .8rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Contraste de las secciones nuevas en modo oscuro. */
+body.pagina_inicio.modo-oscuro .inicio-hero {
+  background:
+    radial-gradient(ellipse at 86% 12%, rgba(0, 176, 223, .16), transparent 34%),
+    linear-gradient(120deg, rgba(7, 22, 47, .88), rgba(13, 36, 61, .72));
+}
+
+body.pagina_inicio.modo-oscuro .inicio-hero h1,
+body.pagina_inicio.modo-oscuro .inicio-boton-secundario,
+body.pagina_inicio.modo-oscuro .inicio-seccion-cabecera h2,
+body.pagina_inicio.modo-oscuro .inicio-credenciales h2 {
+  color: var(--blanco);
+}
+
+body.pagina_inicio.modo-oscuro .inicio-hero h2,
+body.pagina_inicio.modo-oscuro .inicio-etiqueta {
+  color: #58d5f1;
+}
+
+body.pagina_inicio.modo-oscuro .inicio-descripcion,
+body.pagina_inicio.modo-oscuro .inicio-seccion-cabecera > p:last-child,
+body.pagina_inicio.modo-oscuro .inicio-credenciales-texto > p:last-child {
+  color: #c1d0df;
+}
+
+body.pagina_inicio.modo-oscuro .inicio-accesos {
+  background: rgba(7, 22, 47, .84);
+}
+
+body.pagina_inicio.modo-oscuro .inicio-tarjeta {
+  border-color: rgba(255, 255, 255, .12);
+  color: var(--blanco);
+  background: #102744;
+}
+
+body.pagina_inicio.modo-oscuro .inicio-tarjeta p {
+  color: #c1d0df;
+}
+
+body.pagina_inicio.modo-oscuro .inicio-credenciales {
+  border-color: rgba(0, 176, 223, .24);
+  background: linear-gradient(120deg, #0d223d, #12344c);
+}
+
+body.pagina_inicio.modo-oscuro .inicio-insignias figure {
+  background: rgba(255, 255, 255, .95);
+}
+
+@media (max-width: 900px) {
+  .inicio-hero {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .inicio-hero-contenido {
+    max-width: 44rem;
+  }
+
+  .inicio-visual {
+    min-height: clamp(20rem, 55vw, 31rem);
+  }
+
+  .inicio-tarjetas {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .inicio-credenciales {
+    grid-template-columns: 1fr;
+  }
+
+  .inicio-insignias {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .inicio-hero {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .inicio-hero h1 {
+    font-size: clamp(2.35rem, 11vw, 3.4rem);
+  }
+
+  .inicio-visual {
+    min-height: 19rem;
+    border-radius: 1.2rem;
+  }
+
+  .inicio-visual figcaption {
+    gap: .4rem;
+    right: .65rem;
+    bottom: .65rem;
+    left: .65rem;
+    max-width: calc(100% - 1.3rem);
+    padding: .65rem .75rem;
+    font-size: .58rem;
+  }
+
+  .inicio-tarjetas {
+    grid-template-columns: 1fr;
+  }
+
+  .inicio-tarjeta {
+    min-height: 14rem;
+  }
+
+  .inicio-credenciales {
+    margin-right: 1rem;
+    margin-left: 1rem;
+    border-radius: 1.2rem;
+  }
+
+  .inicio-insignias figure {
+    min-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inicio-boton-principal,
+  .inicio-boton-secundario,
+  .inicio-boton-secundario span,
+  .inicio-tarjeta,
+  .inicio-enlace span,
+  .inicio-visual img {
+    transition: none;
+  }
+}
+
+.inicio-hero-contenido,
+.inicio-visual { position: relative; z-index: 1; }
+
+.inicio-red {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: .48;
+}
+
+.inicio-proceso {
+  padding: clamp(3.5rem, 7vw, 6rem) var(--margen_lateral);
+  background: rgba(243, 246, 248, .78);
+}
+
+.proceso-pasos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  counter-reset: pasos;
+}
+
+.proceso-paso {
+  padding: 1.4rem;
+  border-top: 2px solid var(--azul_claro);
+  background: rgba(255, 255, 255, .76);
+}
+
+.proceso-paso > span {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: #087c9d;
+  font-size: .85rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+}
+
+.proceso-paso h3 { margin-bottom: .45rem; color: var(--azul_oscuro); }
+.proceso-paso p { color: #526174; font-size: .92rem; }
+
+body.modo-oscuro .inicio-proceso { background: rgba(7, 22, 47, .78); }
+body.modo-oscuro .proceso-paso { background: rgba(16, 39, 68, .9); }
+body.modo-oscuro .proceso-paso h3 { color: var(--blanco); }
+body.modo-oscuro .proceso-paso p { color: #c1d0df; }
+
+@media (max-width: 800px) {
+  .proceso-pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .inicio-visual { min-height: 0; aspect-ratio: 16 / 9; }
+}
+
+@media (max-width: 480px) {
+  .proceso-pasos { grid-template-columns: 1fr; }
+  .inicio-visual { min-height: 16rem; aspect-ratio: 4 / 3; }
+}

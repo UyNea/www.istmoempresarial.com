@@ -9,73 +9,44 @@
   <link rel="icon" type="image/png" sizes="64x64" href="../img/favicon.png">
   <link rel="stylesheet" href="../css/comunes.css">
   <link rel="stylesheet" href="../css/testimonios.css">
-  <!-- Carga la lógica compartida para cambiar y recordar el tema. -->
+  <script src="../js/comunes.js" defer></script>
+  <script src="../js/interacciones.js" defer></script>
   <script src="../js/tema.js" defer></script>
 </head>
 <body>
   <!-- Encabezado: se repite en todas las páginas -->
-  <header>
-    <!-- El botón y los logos compartidos funcionan igual en todas las páginas. -->
-    <button id="boton_tema" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false" title="Cambiar a modo oscuro">
-      <span class="icono-tema icono-luna" aria-hidden="true">☾</span>
-      <span class="icono-tema icono-sol" aria-hidden="true">☀</span>
-    </button>
-    <!-- Este botón no ejecuta ninguna acción por el momento. -->
-    <button id="boton_iniciar_sesion" type="button">Iniciar sesión</button>
-    <a class="logo-sitio" href="index.html">
-      <img class="logo-modo-claro" src="../assets/logo-istmo-negro.png" alt="ISTMO Empresarial" width="140">
-      <img class="logo-modo-oscuro" src="../assets/logo-istmo-blanco.png" alt="ISTMO Empresarial" width="140">
-    </a>
-    <nav aria-label="Menú principal">
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="nosotros.html">Nosotros</a></li>
-        <li><a href="empresa.html">Empresa</a></li>
-        <li><a href="servicios.html">Servicios</a></li>
-        <li><a href="portafolio.html">Portafolio</a></li>
-        <li><a href="ubicacion.html">Ubicación</a></li>
-        <li><a href="testimonios.html" aria-current="page">Testimonios</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="contactos.html">Contactos</a></li>
-      </ul>
-    </nav>
-  </header>
+  <header id="site-header" class="site-header"></header>
 
   <!-- Contenido propio de esta página -->
   <main>
 <h1>Testimonios</h1>
 
+<figure class="branding-visual branding-visual--compact">
+  <img
+    src="../img/Brief-Branding-20261230T012551Z-1-001/Brief-Branding/Branding/Banners%20Large/3.%20Banner%20ISTMO%202025.jpeg"
+    alt="Banner de ISTMO sobre la unión de dos fuerzas y las alianzas empresariales"
+    loading="lazy"
+    decoding="async"
+  >
+</figure>
+
 <section aria-labelledby="casos">
-  <h2 id="casos">Casos de éxito</h2>
-  <article>
-    <h3>CEIPA Solvers Lab</h3>
-    <p><!-- pendiente: testimonio real y autorizado --></p>
-  </article>
-  <article>
-    <h3>TdeA</h3>
-    <p><!-- pendiente: testimonio real y autorizado --></p>
-  </article>
-  <article>
-    <h3>Uniremington</h3>
-    <p><!-- pendiente: testimonio real y autorizado --></p>
-  </article>
+  <h2 id="casos">Experiencias</h2>
+  <div id="carrusel-testimonios" class="carrusel-testimonios" role="region" aria-roledescription="carrusel" aria-label="Testimonios de ISTMO" tabindex="0">
+    <div class="testimonios-diapositivas" aria-live="off"></div>
+    <div class="controles-carrusel">
+      <button type="button" data-anterior aria-label="Ver testimonio anterior"><span aria-hidden="true">←</span> Anterior</button>
+      <button type="button" data-pausa aria-pressed="true">Reanudar carrusel</button>
+      <button type="button" data-siguiente aria-label="Ver testimonio siguiente">Siguiente <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+  <p class="testimonios-pendientes">Las citas se mostrarán cuando se cuente con testimonios reales y autorización para publicarlos.</p>
 </section>
   </main>
 
   <!-- Pie de página: se repite en todas las páginas -->
-  <footer>
-    <p>&copy; 2027 ISTMO Empresarial</p>
-    <p><a href="https://www.istmo.com.co">www.istmo.com.co</a></p>
-    <!-- Cada icono abre el perfil social correspondiente en otra pestaña. -->
-    <nav class="redes-sociales" aria-label="Redes sociales de ISTMO">
-      <a href="https://www.facebook.com/share/1AKS7NsNaC/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de ISTMO Empresarial"><img src="../img/facebook.png" alt=""></a>
-      <a href="https://x.com/ISTMOCOLOMBIA" target="_blank" rel="noopener noreferrer" aria-label="X de ISTMO Colombia"><img src="../img/x.png" alt=""></a>
-      <a href="https://www.instagram.com/istmocolombiaempresarial?utm_source=qr&amp;cnvx=cGpwa285MjExbjI3" target="_blank" rel="noopener noreferrer" aria-label="Instagram de ISTMO Colombia"><img src="../img/instagram.png" alt=""></a>
-    </nav>
-  </footer>
+  <footer id="site-footer" class="site-footer"></footer>
 
   <!-- Botón flotante: reemplazar las X por el número real -->
-  <a id="boton_whatsapp" href="https://wa.me/57XXXXXXXXXX" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
-  </a>
 </body>
 </html>

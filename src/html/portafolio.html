@@ -3,80 +3,136 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ISTMO Empresarial: consultoría y tecnología. Portafolio.">
+  <meta name="description" content="Explora el portafolio de ISTMO Empresarial y solicita información o cotización por WhatsApp.">
   <title>Portafolio | ISTMO Empresarial</title>
-  <!-- Icono que aparece junto al título en la pestaña del navegador. -->
   <link rel="icon" type="image/png" sizes="64x64" href="../img/favicon.png">
   <link rel="stylesheet" href="../css/comunes.css">
   <link rel="stylesheet" href="../css/portafolio.css">
-  <!-- Carga la lógica compartida para cambiar y recordar el tema. -->
+  <script src="../js/comunes.js" defer></script>
+  <script src="../js/interacciones.js" defer></script>
   <script src="../js/tema.js" defer></script>
 </head>
 <body>
-  <!-- Encabezado: se repite en todas las páginas -->
-  <header>
-    <!-- El botón y los logos compartidos funcionan igual en todas las páginas. -->
-    <button id="boton_tema" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false" title="Cambiar a modo oscuro">
-      <span class="icono-tema icono-luna" aria-hidden="true">☾</span>
-      <span class="icono-tema icono-sol" aria-hidden="true">☀</span>
-    </button>
-    <!-- Este botón no ejecuta ninguna acción por el momento. -->
-    <button id="boton_iniciar_sesion" type="button">Iniciar sesión</button>
-    <a class="logo-sitio" href="index.html">
-      <img class="logo-modo-claro" src="../assets/logo-istmo-negro.png" alt="ISTMO Empresarial" width="140">
-      <img class="logo-modo-oscuro" src="../assets/logo-istmo-blanco.png" alt="ISTMO Empresarial" width="140">
-    </a>
-    <nav aria-label="Menú principal">
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="nosotros.html">Nosotros</a></li>
-        <li><a href="empresa.html">Empresa</a></li>
-        <li><a href="servicios.html">Servicios</a></li>
-        <li><a href="portafolio.html" aria-current="page">Portafolio</a></li>
-        <li><a href="ubicacion.html">Ubicación</a></li>
-        <li><a href="testimonios.html">Testimonios</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="contactos.html">Contactos</a></li>
-      </ul>
-    </nav>
-  </header>
+  <header id="site-header" class="site-header"></header>
 
-  <!-- Contenido propio de esta página -->
   <main>
-<h1>Portafolio</h1>
+    <h1>Portafolio</h1>
 
-<section aria-labelledby="agentes">
-  <h2 id="agentes">Explora por agente de consultoría</h2>
-  <nav aria-label="Agentes de consultoría">
-  <ul>
-    <li><button type="button">Agente de ejemplo</button></li>
-  </ul>
-  </nav>
-  <div id="detalle_agente" aria-live="polite">
-    <p>Selecciona un agente para ver su detalle.</p>
-  </div>
-</section>
+    <section class="portafolio-presentacion" aria-labelledby="portafolio-titulo">
+      <div class="portafolio-presentacion-texto">
+        <p class="portafolio-etiqueta">PORTAFOLIO EMPRESARIAL</p>
+        <h2 id="portafolio-titulo">Explora nuestras opciones</h2>
+        <p>Conoce cada opción del portafolio, revisa su información y agrega las que te interesan a una solicitud de cotización.</p>
+      </div>
+      <div class="portafolio-presentacion-dato" aria-label="Proceso de solicitud">
+        <span aria-hidden="true">01</span>
+        <p>Explora el portafolio</p>
+        <span aria-hidden="true">02</span>
+        <p>Solicita tu cotización</p>
+      </div>
+    </section>
 
-<section aria-labelledby="descarga">
-  <h2 id="descarga">Portafolio en PDF</h2>
-  <p><a href="descargas/portafolio_istmo.pdf" download>Descargar portafolio (PDF)</a></p>
-</section>
+    <section class="portafolio-catalogo" aria-labelledby="catalogo-titulo">
+      <div class="portafolio-catalogo-cabecera">
+        <div>
+          <p class="portafolio-etiqueta">PORTAFOLIO</p>
+          <h2 id="catalogo-titulo">Opciones disponibles</h2>
+          <p>Revisa la información de cada opción y solicita una cotización.</p>
+        </div>
+        <button id="abrir-carrito" class="portafolio-carrito-abrir" type="button" aria-haspopup="dialog" aria-controls="dialogo-carrito">
+          <span aria-hidden="true">▣</span>
+          Mi solicitud
+          <span id="contador-carrito" class="portafolio-carrito-contador" aria-label="0 opciones seleccionadas">0</span>
+        </button>
+      </div>
+
+      <div class="portafolio-controles">
+        <label class="portafolio-busqueda" for="portafolio-busqueda">
+          <span>Buscar en el portafolio</span>
+          <input id="portafolio-busqueda" type="search" placeholder="Ej. estrategia, tecnología..." autocomplete="off">
+        </label>
+        <label class="portafolio-orden" for="portafolio-orden">
+          <span>Ordenar</span>
+          <select id="portafolio-orden">
+            <option value="recomendados">Recomendados</option>
+            <option value="nombre">Nombre: A–Z</option>
+            <option value="nombre-desc">Nombre: Z–A</option>
+          </select>
+        </label>
+      </div>
+      <div id="portafolio-filtros" class="portafolio-filtros" role="group" aria-label="Filtrar opciones del portafolio"></div>
+      <p id="portafolio-resultados" class="portafolio-resultados" aria-live="polite"></p>
+      <div id="portafolio-productos" class="portafolio-productos"></div>
+      <p id="portafolio-sin-resultados" class="portafolio-sin-resultados" hidden>No encontramos opciones del portafolio con esos criterios. Prueba otra búsqueda o categoría.</p>
+    </section>
+
+    <section class="portafolio-confianza" aria-label="Información para solicitar una cotización">
+      <article>
+        <span aria-hidden="true">◇</span>
+        <h2>Atención personalizada</h2>
+        <p>Cuéntanos sobre tu organización y revisaremos contigo la opción adecuada.</p>
+      </article>
+      <article>
+        <span aria-hidden="true">↗</span>
+        <h2>Sin precios inventados</h2>
+        <p>El valor y el alcance se acuerdan mediante una cotización, antes de contratar.</p>
+      </article>
+      <article>
+        <span aria-hidden="true">✓</span>
+        <h2>Solicitud sencilla</h2>
+        <p>Tu selección se prepara como mensaje para continuar la conversación por WhatsApp.</p>
+      </article>
+    </section>
+
+    <dialog id="dialogo-detalle-portafolio" class="portafolio-dialogo portafolio-dialogo-detalle" aria-labelledby="detalle-portafolio-titulo">
+      <div class="portafolio-dialogo-cabecera">
+        <div>
+          <p id="detalle-portafolio-categoria" class="portafolio-etiqueta">PORTAFOLIO</p>
+          <h2 id="detalle-portafolio-titulo">Información de la opción</h2>
+        </div>
+        <button id="cerrar-detalle-portafolio" class="portafolio-dialogo-cerrar" type="button" aria-label="Cerrar información">×</button>
+      </div>
+      <p id="detalle-portafolio-descripcion" class="portafolio-dialogo-ayuda"></p>
+      <div class="detalle-portafolio-bloques">
+        <section>
+          <h3>Alcance</h3>
+          <p>[PENDIENTE: confirmar alcance oficial de esta opción.]</p>
+        </section>
+        <section>
+          <h3>Entregables</h3>
+          <p>[PENDIENTE: confirmar entregables oficiales de esta opción.]</p>
+        </section>
+        <section>
+          <h3>Inversión</h3>
+          <p>Valor por cotizar según alcance acordado.</p>
+        </section>
+      </div>
+      <button id="agregar-desde-detalle" class="carrito-whatsapp" type="button">Agregar a mi solicitud</button>
+    </dialog>
+
+    <dialog id="dialogo-carrito" class="portafolio-dialogo" aria-labelledby="carrito-titulo">
+      <div class="portafolio-dialogo-cabecera">
+        <div>
+          <p class="portafolio-etiqueta">TU SELECCIÓN</p>
+          <h2 id="carrito-titulo">Mi solicitud</h2>
+        </div>
+        <button id="cerrar-carrito" class="portafolio-dialogo-cerrar" type="button" aria-label="Cerrar solicitud">×</button>
+      </div>
+      <p class="portafolio-dialogo-ayuda">Revisa las opciones del portafolio que quieres cotizar. No se realizará ningún pago en este sitio.</p>
+      <div id="carrito-lineas" class="carrito-lineas" aria-live="polite"></div>
+      <div class="carrito-resumen">
+        <span>Opciones seleccionadas</span>
+        <strong id="carrito-total">0</strong>
+      </div>
+      <p id="carrito-vacio" class="carrito-vacio">Tu solicitud todavía está vacía. Agrega una opción del portafolio para continuar.</p>
+      <a id="carrito-whatsapp" class="carrito-whatsapp" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">
+        Solicitar cotización por WhatsApp <span aria-hidden="true">↗</span>
+      </a>
+    </dialog>
+
+    <p id="portafolio-mensaje" class="portafolio-mensaje" role="status" aria-live="polite"></p>
   </main>
 
-  <!-- Pie de página: se repite en todas las páginas -->
-  <footer>
-    <p>&copy; 2027 ISTMO Empresarial</p>
-    <p><a href="https://www.istmo.com.co">www.istmo.com.co</a></p>
-    <!-- Cada icono abre el perfil social correspondiente en otra pestaña. -->
-    <nav class="redes-sociales" aria-label="Redes sociales de ISTMO">
-      <a href="https://www.facebook.com/share/1AKS7NsNaC/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de ISTMO Empresarial"><img src="../img/facebook.png" alt=""></a>
-      <a href="https://x.com/ISTMOCOLOMBIA" target="_blank" rel="noopener noreferrer" aria-label="X de ISTMO Colombia"><img src="../img/x.png" alt=""></a>
-      <a href="https://www.instagram.com/istmocolombiaempresarial?utm_source=qr&amp;cnvx=cGpwa285MjExbjI3" target="_blank" rel="noopener noreferrer" aria-label="Instagram de ISTMO Colombia"><img src="../img/instagram.png" alt=""></a>
-    </nav>
-  </footer>
-
-  <!-- Botón flotante: reemplazar las X por el número real -->
-  <a id="boton_whatsapp" href="https://wa.me/57XXXXXXXXXX" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
-  </a>
+  <footer id="site-footer" class="site-footer"></footer>
 </body>
 </html>
